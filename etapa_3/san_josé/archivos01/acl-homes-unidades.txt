@@ -1,0 +1,230 @@
+# file: /srv/datos/operacional/homes
+# owner: root
+# group: root
+user::rwx
+group::r-x
+other::r-x
+
+# file: /srv/datos/operacional/homes/admin01
+# owner: admin01
+# group: admin01
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/admin01/prueba-autofs.txt
+# owner: admin01
+# group: admin01
+user::rw-
+group::r--
+other::r--
+
+# file: /srv/datos/operacional/homes/admin01/a.out
+# owner: admin01
+# group: admin01
+user::rw-
+group::r--
+other::r--
+
+# file: /srv/datos/operacional/homes/admin01/.bash_history
+# owner: admin01
+# group: admin01
+user::rw-
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/admin01/prueba-lim.txt
+# owner: admin01
+# group: admin01
+user::rw-
+group::r--
+other::r--
+
+# file: /srv/datos/operacional/homes/admin01/.ssh
+# owner: admin01
+# group: admin01
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/admin01/.ssh/known_hosts
+# owner: admin01
+# group: admin01
+user::rw-
+group::r--
+other::r--
+
+# file: /srv/datos/operacional/homes/admin02
+# owner: admin02
+# group: admin02
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/admin02/.bash_history
+# owner: admin02
+# group: admin02
+user::rw-
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/admin02/prueba-autofs.txt
+# owner: admin02
+# group: admin02
+user::rw-
+group::r--
+other::r--
+
+# file: /srv/datos/operacional/homes/admin03
+# owner: admin03
+# group: admin03
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/redes01
+# owner: redes01
+# group: redes01
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/redes02
+# owner: redes02
+# group: redes02
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/redes03
+# owner: redes03
+# group: redes03
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/sistemas01
+# owner: sistemas01
+# group: sistemas01
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/sistemas02
+# owner: sistemas02
+# group: sistemas02
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/sistemas03
+# owner: sistemas03
+# group: sistemas03
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/soporte01
+# owner: soporte01
+# group: soporte01
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/soporte02
+# owner: soporte02
+# group: soporte02
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/soporte03
+# owner: soporte03
+# group: soporte03
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/usuario01
+# owner: usuario01
+# group: usuario01
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/usuario02
+# owner: usuario02
+# group: usuario02
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/homes/usuario03
+# owner: usuario03
+# group: usuario03
+user::rwx
+group::---
+other::---
+
+# file: /srv/datos/operacional/unidades
+# owner: root
+# group: root
+user::rwx
+group::r-x
+other::r-x
+
+# file: /srv/datos/operacional/unidades/administracion-ti
+# owner: root
+# group: grp-admin-ti
+# flags: -s-
+user::rwx
+group::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:other::---
+
+# file: /srv/datos/operacional/unidades/redes
+# owner: root
+# group: grp-redes
+# flags: -s-
+user::rwx
+group::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:other::---
+
+# file: /srv/datos/operacional/unidades/servidores
+# owner: root
+# group: grp-servidores
+# flags: -s-
+user::rwx
+group::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:other::---
+
+# file: /srv/datos/operacional/unidades/soporte
+# owner: root
+# group: grp-soporte
+# flags: -s-
+user::rwx
+group::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:other::---
+
+# file: /srv/datos/operacional/unidades/usuarios
+# owner: root
+# group: grp-usuarios
+# flags: -s-
+user::rwx
+group::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:other::---
+

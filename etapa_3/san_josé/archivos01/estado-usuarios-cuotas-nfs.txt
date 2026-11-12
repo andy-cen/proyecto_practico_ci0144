@@ -1,0 +1,277 @@
+Servidor: archivos01.sjo.int.g04.ci0144.cr
+Fecha: 2026-11-11T23:30:28-05:00
+=== EXPORTACIONES NFS ===
+/srv/datos/analisis
+		10.4.1.50(sync,wdelay,hide,no_subtree_check,mountpoint,sec=krb5p,rw,secure,root_squash,no_all_squash)
+/srv/datos/respaldo
+		10.4.1.50(sync,wdelay,hide,no_subtree_check,mountpoint,sec=krb5p,rw,secure,root_squash,no_all_squash)
+/srv/datos    	10.4.0.0/20(sync,wdelay,hide,no_subtree_check,fsid=0,sec=krb5p,ro,secure,root_squash,no_all_squash)
+/srv/datos    	10.4.16.0/20(sync,wdelay,hide,no_subtree_check,fsid=0,sec=krb5p,ro,secure,root_squash,no_all_squash)
+/srv/datos    	10.4.32.0/20(sync,wdelay,hide,no_subtree_check,fsid=0,sec=krb5p,ro,secure,root_squash,no_all_squash)
+/srv/datos/operacional
+		10.4.0.0/20(sync,wdelay,hide,no_subtree_check,mountpoint,sec=krb5p,rw,secure,root_squash,no_all_squash)
+/srv/datos/operacional
+		10.4.16.0/20(sync,wdelay,hide,no_subtree_check,mountpoint,sec=krb5p,rw,secure,root_squash,no_all_squash)
+/srv/datos/operacional
+		10.4.32.0/20(sync,wdelay,hide,no_subtree_check,mountpoint,sec=krb5p,rw,secure,root_squash,no_all_squash)
+=== USUARIOS FREEIPA ===
+--- admin01 ---
+admin01:*:934800008:934800008:Admin TI01:/home/admin01:/bin/bash
+uid=934800008(admin01) gid=934800008(admin01) groups=934800008(admin01),934800003(grp-admin-ti)
+--- admin02 ---
+admin02:*:934800009:934800009:Admin TI02:/home/admin02:/bin/bash
+uid=934800009(admin02) gid=934800009(admin02) groups=934800009(admin02),934800003(grp-admin-ti)
+--- admin03 ---
+admin03:*:934800010:934800010:Admin TI03:/home/admin03:/bin/bash
+uid=934800010(admin03) gid=934800010(admin03) groups=934800010(admin03),934800003(grp-admin-ti)
+--- redes01 ---
+redes01:*:934800011:934800011:Redes Operador01:/home/redes01:/bin/bash
+uid=934800011(redes01) gid=934800011(redes01) groups=934800011(redes01),934800004(grp-redes)
+--- redes02 ---
+redes02:*:934800012:934800012:Redes Operador02:/home/redes02:/bin/bash
+uid=934800012(redes02) gid=934800012(redes02) groups=934800012(redes02),934800004(grp-redes)
+--- redes03 ---
+redes03:*:934800013:934800013:Redes Operador03:/home/redes03:/bin/bash
+uid=934800013(redes03) gid=934800013(redes03) groups=934800013(redes03),934800004(grp-redes)
+--- sistemas01 ---
+sistemas01:*:934800014:934800014:Sistemas Operador01:/home/sistemas01:/bin/bash
+uid=934800014(sistemas01) gid=934800014(sistemas01) groups=934800014(sistemas01),934800005(grp-servidores)
+--- sistemas02 ---
+sistemas02:*:934800015:934800015:Sistemas Operador02:/home/sistemas02:/bin/bash
+uid=934800015(sistemas02) gid=934800015(sistemas02) groups=934800015(sistemas02),934800005(grp-servidores)
+--- sistemas03 ---
+sistemas03:*:934800016:934800016:Sistemas Operador03:/home/sistemas03:/bin/bash
+uid=934800016(sistemas03) gid=934800016(sistemas03) groups=934800016(sistemas03),934800005(grp-servidores)
+--- soporte01 ---
+soporte01:*:934800017:934800017:Soporte Tecnico01:/home/soporte01:/bin/bash
+uid=934800017(soporte01) gid=934800017(soporte01) groups=934800017(soporte01),934800006(grp-soporte)
+--- soporte02 ---
+soporte02:*:934800018:934800018:Soporte Tecnico02:/home/soporte02:/bin/bash
+uid=934800018(soporte02) gid=934800018(soporte02) groups=934800018(soporte02),934800006(grp-soporte)
+--- soporte03 ---
+soporte03:*:934800019:934800019:Soporte Tecnico03:/home/soporte03:/bin/bash
+uid=934800019(soporte03) gid=934800019(soporte03) groups=934800019(soporte03),934800006(grp-soporte)
+--- usuario01 ---
+usuario01:*:934800020:934800020:Usuario Final01:/home/usuario01:/bin/bash
+uid=934800020(usuario01) gid=934800020(usuario01) groups=934800020(usuario01),934800007(grp-usuarios)
+--- usuario02 ---
+usuario02:*:934800021:934800021:Usuario Final02:/home/usuario02:/bin/bash
+uid=934800021(usuario02) gid=934800021(usuario02) groups=934800021(usuario02),934800007(grp-usuarios)
+--- usuario03 ---
+usuario03:*:934800022:934800022:Usuario Final03:/home/usuario03:/bin/bash
+uid=934800022(usuario03) gid=934800022(usuario03) groups=934800022(usuario03),934800007(grp-usuarios)
+=== GRUPOS ORGANIZATIVOS ===
+grp-admin-ti:*:934800003:admin01,admin02,admin03
+grp-redes:*:934800004:redes01,redes02,redes03
+grp-servidores:*:934800005:sistemas01,sistemas02,sistemas03
+grp-soporte:*:934800006:soporte01,soporte02,soporte03
+grp-usuarios:*:934800007:usuario01,usuario02,usuario03
+=== SISTEMAS DE ARCHIVOS ===
+TARGET                   SOURCE                            FSTYPE OPTIONS
+/                        /dev/mapper/rlm-root              xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+├─/boot                  /dev/sda1                         xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+├─/srv/datos/operacional /dev/mapper/vg_nfs-lv_operacional xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,usrquota,prjquota
+├─/srv/datos/analisis    /dev/mapper/vg_nfs-lv_analisis    xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,usrquota,prjquota
+└─/srv/datos/respaldo    /dev/mapper/vg_nfs-lv_respaldo    xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,usrquota,prjquota
+=== ALMACENAMIENTO LVM ===
+  PV         VG     Fmt  Attr PSize  PFree  
+  /dev/sda2  rlm    lvm2 a--  <9.00g      0 
+  /dev/sdb   vg_nfs lvm2 a--  <2.00g 252.00m
+  VG     #PV #LV #SN Attr   VSize  VFree  
+  rlm      1   2   0 wz--n- <9.00g      0 
+  vg_nfs   1   3   0 wz--n- <2.00g 252.00m
+  LV             VG     LSize   Devices       
+  root           rlm     <8.00g /dev/sda2(256)
+  swap           rlm      1.00g /dev/sda2(0)  
+  lv_analisis    vg_nfs 384.00m /dev/sdb(256) 
+  lv_operacional vg_nfs   1.00g /dev/sdb(0)   
+  lv_respaldo    vg_nfs 384.00m /dev/sdb(352) 
+NAME                    FSTYPE      FSVER    LABEL  UUID                                   FSAVAIL FSUSE% MOUNTPOINTS
+sda                                                                                                       
+├─sda1                  xfs                         b49533d5-bacf-428a-8cbf-e953e0bd8816    562.5M    41% /boot
+└─sda2                  LVM2_member LVM2 001        hO0A4h-UJ1c-Qt0K-2ZQR-a0SF-jiBr-T25VY8                
+  ├─rlm-root            xfs                         3c504063-9323-4350-b711-64214d269258      5.9G    26% /
+  └─rlm-swap            swap        1               184d1a9a-a332-4239-bdfd-2cc3b75b4050                  [SWAP]
+sdb                     LVM2_member LVM2 001        rViAp9-R6fy-hapF-O7qR-q046-whRe-NqeNRp                
+├─vg_nfs-lv_operacional xfs                  NFS_OP 855f17c3-78b0-448b-9779-1e1762ca2861    920.9M     4% /srv/datos/operacional
+├─vg_nfs-lv_analisis    xfs                  NFS_AN 580b2cb2-bf9b-4357-9416-f8e2137a8384    298.3M     7% /srv/datos/analisis
+└─vg_nfs-lv_respaldo    xfs                  NFS_BK 436e7e24-8fdf-4a13-b428-03f77df339e7    298.3M     7% /srv/datos/respaldo
+sr0                                                                                                       
+=== DIRECTORIOS PERSONALES Y UNIDADES ===
+755 root:root /srv/datos/operacional/homes
+700 admin01:admin01 /srv/datos/operacional/homes/admin01
+700 admin01:admin01 /srv/datos/operacional/homes/admin01/.ssh
+700 admin02:admin02 /srv/datos/operacional/homes/admin02
+700 admin03:admin03 /srv/datos/operacional/homes/admin03
+700 redes01:redes01 /srv/datos/operacional/homes/redes01
+700 redes02:redes02 /srv/datos/operacional/homes/redes02
+700 redes03:redes03 /srv/datos/operacional/homes/redes03
+700 sistemas01:sistemas01 /srv/datos/operacional/homes/sistemas01
+700 sistemas02:sistemas02 /srv/datos/operacional/homes/sistemas02
+700 sistemas03:sistemas03 /srv/datos/operacional/homes/sistemas03
+700 soporte01:soporte01 /srv/datos/operacional/homes/soporte01
+700 soporte02:soporte02 /srv/datos/operacional/homes/soporte02
+700 soporte03:soporte03 /srv/datos/operacional/homes/soporte03
+700 usuario01:usuario01 /srv/datos/operacional/homes/usuario01
+700 usuario02:usuario02 /srv/datos/operacional/homes/usuario02
+700 usuario03:usuario03 /srv/datos/operacional/homes/usuario03
+755 root:root /srv/datos/operacional/unidades
+2770 root:grp-admin-ti /srv/datos/operacional/unidades/administracion-ti
+2770 root:grp-redes /srv/datos/operacional/unidades/redes
+2770 root:grp-servidores /srv/datos/operacional/unidades/servidores
+2770 root:grp-soporte /srv/datos/operacional/unidades/soporte
+2770 root:grp-usuarios /srv/datos/operacional/unidades/usuarios
+=== CUOTAS XFS ===
+--- /srv/datos/operacional ---
+Estado de cuotas:
+User quota state on /srv/datos/operacional (/dev/mapper/vg_nfs-lv_operacional)
+  Accounting: ON
+  Enforcement: ON
+  Inode: #131 (2 blocks, 2 extents)
+Blocks grace time: [7 days]
+Blocks max warnings: 0
+Inodes grace time: [7 days]
+Inodes max warnings: 0
+Realtime Blocks grace time: [7 days]
+Group quota state on /srv/datos/operacional (/dev/mapper/vg_nfs-lv_operacional)
+  Accounting: OFF
+  Enforcement: OFF
+  Inode: N/A
+Blocks grace time: [--------]
+Blocks max warnings: 0
+Inodes grace time: [--------]
+Inodes max warnings: 0
+Realtime Blocks grace time: [--------]
+Project quota state on /srv/datos/operacional (/dev/mapper/vg_nfs-lv_operacional)
+  Accounting: ON
+  Enforcement: ON
+  Inode: #132 (2 blocks, 2 extents)
+Blocks grace time: [7 days]
+Blocks max warnings: 0
+Inodes grace time: [7 days]
+Inodes max warnings: 0
+Realtime Blocks grace time: [7 days]
+Cuotas por usuario:
+User quota on /srv/datos/operacional (/dev/mapper/vg_nfs-lv_operacional)
+                        Blocks              
+User ID      Used   Soft   Hard Warn/Grace   
+---------- --------------------------------- 
+root           4K      0      0  00 [------]
+admin01       16K      0    40M  00 [------]
+admin02        8K      0    40M  00 [------]
+admin03         0      0    40M  00 [------]
+redes01         0      0    40M  00 [------]
+redes02         0      0    40M  00 [------]
+redes03         0      0    40M  00 [------]
+sistemas01      0      0    40M  00 [------]
+sistemas02      0      0    40M  00 [------]
+sistemas03      0      0    40M  00 [------]
+soporte01       0      0    40M  00 [------]
+soporte02       0      0    40M  00 [------]
+soporte03       0      0    40M  00 [------]
+usuario01       0      0    40M  00 [------]
+usuario02       0      0    40M  00 [------]
+usuario03       0      0    40M  00 [------]
+
+Cuotas por proyecto:
+Project quota on /srv/datos/operacional (/dev/mapper/vg_nfs-lv_operacional)
+                        Blocks              
+Project ID   Used   Soft   Hard Warn/Grace   
+---------- --------------------------------- 
+#0            28K      0      0  00 [------]
+administracion-ti      0      0   100M  00 [------]
+redes           0      0   100M  00 [------]
+servidores      0      0   100M  00 [------]
+soporte         0      0   100M  00 [------]
+usuarios        0      0   100M  00 [------]
+
+--- /srv/datos/analisis ---
+Estado de cuotas:
+User quota state on /srv/datos/analisis (/dev/mapper/vg_nfs-lv_analisis)
+  Accounting: ON
+  Enforcement: ON
+  Inode: #131 (1 blocks, 1 extents)
+Blocks grace time: [7 days]
+Blocks max warnings: 0
+Inodes grace time: [7 days]
+Inodes max warnings: 0
+Realtime Blocks grace time: [7 days]
+Group quota state on /srv/datos/analisis (/dev/mapper/vg_nfs-lv_analisis)
+  Accounting: OFF
+  Enforcement: OFF
+  Inode: N/A
+Blocks grace time: [--------]
+Blocks max warnings: 0
+Inodes grace time: [--------]
+Inodes max warnings: 0
+Realtime Blocks grace time: [--------]
+Project quota state on /srv/datos/analisis (/dev/mapper/vg_nfs-lv_analisis)
+  Accounting: ON
+  Enforcement: ON
+  Inode: #132 (1 blocks, 1 extents)
+Blocks grace time: [7 days]
+Blocks max warnings: 0
+Inodes grace time: [7 days]
+Inodes max warnings: 0
+Realtime Blocks grace time: [7 days]
+Cuotas por usuario:
+User quota on /srv/datos/analisis (/dev/mapper/vg_nfs-lv_analisis)
+                        Blocks              
+User ID      Used   Soft   Hard Warn/Grace   
+---------- --------------------------------- 
+root            0      0      0  00 [------]
+
+Cuotas por proyecto:
+Project quota on /srv/datos/analisis (/dev/mapper/vg_nfs-lv_analisis)
+                        Blocks              
+Project ID   Used   Soft   Hard Warn/Grace   
+---------- --------------------------------- 
+#0              0      0      0  00 [------]
+
+--- /srv/datos/respaldo ---
+Estado de cuotas:
+User quota state on /srv/datos/respaldo (/dev/mapper/vg_nfs-lv_respaldo)
+  Accounting: ON
+  Enforcement: ON
+  Inode: #131 (1 blocks, 1 extents)
+Blocks grace time: [7 days]
+Blocks max warnings: 0
+Inodes grace time: [7 days]
+Inodes max warnings: 0
+Realtime Blocks grace time: [7 days]
+Group quota state on /srv/datos/respaldo (/dev/mapper/vg_nfs-lv_respaldo)
+  Accounting: OFF
+  Enforcement: OFF
+  Inode: N/A
+Blocks grace time: [--------]
+Blocks max warnings: 0
+Inodes grace time: [--------]
+Inodes max warnings: 0
+Realtime Blocks grace time: [--------]
+Project quota state on /srv/datos/respaldo (/dev/mapper/vg_nfs-lv_respaldo)
+  Accounting: ON
+  Enforcement: ON
+  Inode: #132 (1 blocks, 1 extents)
+Blocks grace time: [7 days]
+Blocks max warnings: 0
+Inodes grace time: [7 days]
+Inodes max warnings: 0
+Realtime Blocks grace time: [7 days]
+Cuotas por usuario:
+User quota on /srv/datos/respaldo (/dev/mapper/vg_nfs-lv_respaldo)
+                        Blocks              
+User ID      Used   Soft   Hard Warn/Grace   
+---------- --------------------------------- 
+root            0      0      0  00 [------]
+
+Cuotas por proyecto:
+Project quota on /srv/datos/respaldo (/dev/mapper/vg_nfs-lv_respaldo)
+                        Blocks              
+Project ID   Used   Soft   Hard Warn/Grace   
+---------- --------------------------------- 
+#0              0      0      0  00 [------]
+
+=== SERVICIOS ===
+active
+active
+active

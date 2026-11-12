@@ -1,0 +1,14 @@
+# CI-0144 - NFSv4 con autenticacion Kerberos
+# Sedes: SJO, LIM y CAR
+
+# Raiz del espacio NFSv4 - solo lectura
+/srv/datos 10.4.0.0/20(ro,fsid=0,sync,no_subtree_check,sec=krb5p,root_squash) 10.4.16.0/20(ro,fsid=0,sync,no_subtree_check,sec=krb5p,root_squash) 10.4.32.0/20(ro,fsid=0,sync,no_subtree_check,sec=krb5p,root_squash)
+
+# Volumen operacional - directorios personales y unidades
+/srv/datos/operacional 10.4.0.0/20(rw,sync,no_subtree_check,sec=krb5p,root_squash,mountpoint) 10.4.16.0/20(rw,sync,no_subtree_check,sec=krb5p,root_squash,mountpoint) 10.4.32.0/20(rw,sync,no_subtree_check,sec=krb5p,root_squash,mountpoint)
+
+# Volumen de analisis - cliente autorizado SJO
+/srv/datos/analisis 10.4.1.50(rw,sync,no_subtree_check,sec=krb5p,root_squash,mountpoint)
+
+# Volumen de respaldo - cliente autorizado SJO
+/srv/datos/respaldo 10.4.1.50(rw,sync,no_subtree_check,sec=krb5p,root_squash,mountpoint)

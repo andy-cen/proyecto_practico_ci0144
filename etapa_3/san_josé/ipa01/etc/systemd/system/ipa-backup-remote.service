@@ -1,0 +1,12 @@
+[Unit]
+Description=Respaldo completo de FreeIPA y transferencia a LIM
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+ExecStart=/usr/local/sbin/ipa-backup-remote.sh
+TimeoutStartSec=2h
