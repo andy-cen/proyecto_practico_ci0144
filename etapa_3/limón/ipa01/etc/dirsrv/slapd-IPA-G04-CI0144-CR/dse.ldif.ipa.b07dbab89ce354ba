@@ -1,0 +1,5022 @@
+dn:
+objectClass: top
+aci: (targetattr != "aci")(version 3.0; aci "rootdse anon read access"; allow(
+ read,search,compare) userdn="ldap:///anyone";)
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190145Z
+modifyTimestamp: 20261105190145Z
+
+dn: cn=config
+cn: config
+objectClass: top
+objectClass: extensibleObject
+objectClass: nsslapdConfig
+nsslapd-schemadir: /etc/dirsrv/slapd-IPA-G04-CI0144-CR/schema
+nsslapd-lockdir: /run/lock/dirsrv/slapd-IPA-G04-CI0144-CR
+nsslapd-tmpdir: /tmp
+nsslapd-certdir: /etc/dirsrv/slapd-IPA-G04-CI0144-CR
+nsslapd-ldifdir: /var/lib/dirsrv/slapd-IPA-G04-CI0144-CR/ldif
+nsslapd-bakdir: /var/lib/dirsrv/slapd-IPA-G04-CI0144-CR/bak
+nsslapd-rundir: /run/dirsrv
+nsslapd-instancedir: /usr/lib64/dirsrv/slapd-IPA-G04-CI0144-CR
+nsslapd-accesslog: /var/log/dirsrv/slapd-IPA-G04-CI0144-CR/access
+nsslapd-securitylog: /var/log/dirsrv/slapd-IPA-G04-CI0144-CR/security
+nsslapd-localhost: ipa01.lim.ipa.g04.ci0144.cr
+nsslapd-port: 389
+nsslapd-localuser: dirsrv
+nsslapd-errorlog: /var/log/dirsrv/slapd-IPA-G04-CI0144-CR/errors
+nsslapd-auditlog: /var/log/dirsrv/slapd-IPA-G04-CI0144-CR/audit
+nsslapd-auditfaillog: /var/log/dirsrv/slapd-IPA-G04-CI0144-CR/audit
+nsslapd-rootdn: cn=Directory Manager
+nsslapd-ldapilisten: on
+nsslapd-ldapifilepath: /run/slapd-IPA-G04-CI0144-CR.socket
+nsslapd-ldapiautobind: on
+nsslapd-securePort: 636
+modifiersName: cn=directory manager
+modifyTimestamp: 20261105191014Z
+nsslapd-defaultnamingcontext: dc=ipa,dc=g04,dc=ci0144,dc=cr
+nsslapd-unhashed-pw-switch: nolog
+nsslapd-entryusn-global: on
+nsslapd-entryusn-import-initval: next
+nsslapd-sasl-mapping-fallback: on
+nsslapd-ignore-time-skew: off
+nsslapd-security: on
+nsslapd-maxbersize: 209715200
+aci: (targetattr != "aci")(version 3.0; aci "cert manager read access"; allow 
+ (read, search, compare) userdn = "ldap:///uid=pkidbuser,ou=people,o=ipaca";)
+nsslapd-rootpw: {PBKDF2-SHA512}100000$UbX0/pHKguTrEsw3NwwesygRtcN+sw6N$DcZdkkZ
+ 6Yov+pkzYOpThslt2PUKZ9eyjC/zH0tobpTUh+HN24mDyC+ja3DixyXg/h5RQhHNruZIHflPTGSb5
+ PA==
+numSubordinates: 14
+
+dn: cn=monitor
+objectClass: top
+objectClass: extensibleObject
+cn: monitor
+aci: (target ="ldap:///cn=monitor*")(targetattr != "aci || connection")(versio
+ n 3.0; acl "monitor"; allow( read, search, compare ) userdn = "ldap:///anyone
+ ";)
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190145Z
+modifyTimestamp: 20261105190145Z
+numSubordinates: 3
+
+dn: cn=auto_bind,cn=config
+objectClass: top
+objectClass: nsContainer
+cn: auto_bind
+
+dn: cn=encryption,cn=config
+objectClass: top
+objectClass: nsEncryptionConfig
+cn: encryption
+nsSSLSessionTimeout: 0
+nsSSLClientAuth: allowed
+nsSSL3Ciphers: default
+allowWeakCipher: off
+modifiersName: cn=server,cn=plugins,cn=config
+modifyTimestamp: 20261105190306Z
+CACertExtractFile: /tmp/slapd-IPA-G04-CI0144-CR/IPA.G04.CI0144.CR20IPA20CA.pem
+numSubordinates: 1
+
+dn: cn=features,cn=config
+objectClass: top
+objectClass: nsContainer
+cn: features
+numSubordinates: 6
+
+dn: cn=mapping tree,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: mapping tree
+aci: (targetattr = "cn || createtimestamp || description || entryusn || modify
+ timestamp || nsds50ruv || nsds5beginreplicarefresh || nsds5debugreplicatimeou
+ t || nsds5flags || nsds5replicaabortcleanruv || nsds5replicaautoreferral || n
+ sds5replicabackoffmax || nsds5replicabackoffmin || nsds5replicabinddn || nsds
+ 5replicabindmethod || nsds5replicabusywaittime || nsds5replicachangecount || 
+ nsds5replicachangessentsincestartup || nsds5replicacleanruv || nsds5replicacl
+ eanruvnotified || nsds5replicacredentials || nsds5replicaenabled || nsds5repl
+ icahost || nsds5replicaid || nsds5replicalastinitend || nsds5replicalastinits
+ tart || nsds5replicalastinitstatus || nsds5replicalastupdateend || nsds5repli
+ calastupdatestart || nsds5replicalastupdatestatus || nsds5replicalegacyconsum
+ er || nsds5replicaname || nsds5replicaport || nsds5replicaprotocoltimeout || 
+ nsds5replicapurgedelay || nsds5replicareferral || nsds5replicaroot || nsds5re
+ plicasessionpausetime || nsds5replicastripattrs || nsds5replicatedattributeli
+ st || nsds5replicatedattributelisttotal || nsds5replicatimeout || nsds5replic
+ atombstonepurgeinterval || nsds5replicatransportinfo || nsds5replicatype || n
+ sds5replicaupdateinprogress || nsds5replicaupdateschedule || nsds5task || nsd
+ s7directoryreplicasubtree || nsds7dirsynccookie || nsds7newwingroupsyncenable
+ d || nsds7newwinusersyncenabled || nsds7windowsdomain || nsds7windowsreplicas
+ ubtree || nsruvreplicalastmodified || nsstate || objectclass || onewaysync ||
+  winsyncdirectoryfilter || winsyncinterval || winsyncmoveaction || winsyncsub
+ treepair || winsyncwindowsfilter")(targetfilter = "(|(objectclass=nsds5Replic
+ a)(objectclass=nsds5replicationagreement)(objectclass=nsDSWindowsReplicationA
+ greement)(objectClass=nsMappingTree))")(version 3.0;acl "permission:Read Repl
+ ication Agreements";allow (compare,read,search) groupdn = "ldap:///cn=Read Re
+ plication Agreements,cn=permissions,cn=pbac,dc=ipa,dc=g04,dc=ci0144,dc=cr";)
+aci: (targetattr = "*")(version 3.0;acl "permission:Add Replication Agreements
+ ";allow (add) groupdn = "ldap:///cn=Add Replication Agreements,cn=permissions
+ ,cn=pbac,dc=ipa,dc=g04,dc=ci0144,dc=cr";)
+aci: (targetattr = "*")(targetfilter="(|(objectclass=nsds5Replica)(objectclass
+ =nsds5replicationagreement)(objectclass=nsDSWindowsReplicationAgreement)(obje
+ ctClass=nsMappingTree))")(version 3.0; acl "permission:Modify Replication Agr
+ eements"; allow (read, write, search) groupdn = "ldap:///cn=Modify Replicatio
+ n Agreements,cn=permissions,cn=pbac,dc=ipa,dc=g04,dc=ci0144,dc=cr";)
+aci: (targetattr = "*")(targetfilter="(|(objectclass=nsds5replicationagreement
+ )(objectclass=nsDSWindowsReplicationAgreement))")(version 3.0;acl "permission
+ :Remove Replication Agreements";allow (delete) groupdn = "ldap:///cn=Remove R
+ eplication Agreements,cn=permissions,cn=pbac,dc=ipa,dc=g04,dc=ci0144,dc=cr";)
+modifiersName: cn=Directory Manager
+modifyTimestamp: 20261105190226Z
+numSubordinates: 2
+
+dn: cn=plugin default config,cn=config
+objectClass: top
+objectClass: extensibleObject
+nsDS5ReplicatedAttributeList: (objectclass=*) $ EXCLUDE entryusn
+cn: plugin default config
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190205Z
+modifyTimestamp: 20261105190205Z
+
+dn: cn=plugins,cn=config
+objectClass: top
+objectClass: nsContainer
+cn: plugins
+numSubordinates: 80
+
+dn: cn=replication,cn=config
+objectClass: top
+objectClass: nsContainer
+cn: replication
+
+dn: cn=replSchema,cn=config
+objectClass: top
+objectClass: nsSchemaPolicy
+cn: replSchema
+creatorsName: cn=Multisupplier Replication Plugin,cn=plugins,cn=config
+modifiersName: cn=Multisupplier Replication Plugin,cn=plugins,cn=config
+createTimestamp: 20261105190147Z
+modifyTimestamp: 20261105190147Z
+numSubordinates: 2
+
+dn: cn=rewriters,cn=config
+objectClass: top
+objectClass: extensibleobject
+cn: rewriters
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190147Z
+modifyTimestamp: 20261105190147Z
+
+dn: cn=sasl,cn=config
+objectClass: top
+objectClass: nsContainer
+cn: sasl
+numSubordinates: 1
+
+dn: cn=SNMP,cn=config
+objectClass: top
+objectClass: nsSNMP
+cn: SNMP
+nsSNMPEnabled: on
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190145Z
+modifyTimestamp: 20261105190145Z
+
+dn: cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: tasks
+aci: (targetattr = "*")(version 3.0; acl "Run tasks after replica re-initializ
+ ation"; allow (add) groupdn = "ldap:///cn=Modify Replication Agreements,cn=pe
+ rmissions,cn=pbac,dc=ipa,dc=g04,dc=ci0144,dc=cr";)
+aci: (targetattr = "*")(version 3.0; acl "cert manager: Run tasks after replic
+ a re-initialization"; allow (add) userdn = "ldap:///uid=pkidbuser,ou=people,o
+ =ipaca";)
+modifiersName: cn=directory manager
+modifyTimestamp: 20261105191015Z
+numSubordinates: 46
+
+dn: cn=uniqueid generator,cn=config
+objectClass: top
+objectClass: extensibleObject
+nsState:: AHR+y0zZ8QHZDJVvflArJQEAAAAAAAAA
+cn: uniqueid generator
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190146Z
+modifyTimestamp: 20261105191250Z
+
+dn: ou=csusers,cn=config
+ou: csusers
+objectClass: top
+objectClass: organizationalUnit
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190719Z
+modifyTimestamp: 20261105191014Z
+aci: (targetattr != "aci")(version 3.0; aci "cert manager manage replication u
+ sers"; allow (all) userdn = "ldap:///uid=pkidbuser,ou=people,o=ipaca";)
+
+dn: cn=counters,cn=monitor
+objectClass: top
+objectClass: extensibleObject
+cn: counters
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190145Z
+modifyTimestamp: 20261105190145Z
+
+dn: cn=disk space,cn=monitor
+objectClass: top
+objectClass: extensibleObject
+cn: disk space
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190145Z
+modifyTimestamp: 20261105190145Z
+
+dn: cn=snmp,cn=monitor
+objectClass: top
+objectClass: extensibleObject
+cn: snmp
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190145Z
+modifyTimestamp: 20261105190145Z
+
+dn: cn=RSA,cn=encryption,cn=config
+objectClass: top
+objectClass: nsEncryptionModule
+cn: RSA
+nsSSLPersonalitySSL: Server-Cert
+nsSSLActivation: on
+nsSSLToken: internal (software)
+modifiersName: cn=Directory Manager
+modifyTimestamp: 20261105190258Z
+
+dn: cn=options,cn=features,cn=config
+objectClass: top
+objectClass: nsContainer
+cn: options
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190145Z
+modifyTimestamp: 20261105190145Z
+
+dn: oid=1.2.840.113556.1.4.1941,cn=features,cn=config
+objectClass: top
+objectClass: directoryServerFeature
+oid: 1.2.840.113556.1.4.1941
+cn: InChain Matching Rule
+aci: (targetattr != "aci")(version 3.0; acl "InChain Matching Rule"; deny( all
+  )userdn = "ldap:///anyone";)
+
+dn: oid=1.3.6.1.4.1.42.2.27.9.5.8,cn=features,cn=config
+objectClass: top
+objectClass: directoryServerFeature
+oid: 1.3.6.1.4.1.42.2.27.9.5.8
+cn: Account Usable Request Control
+
+dn: oid=1.3.6.1.4.1.4203.1.9.1.1,cn=features,cn=config
+objectClass: top
+objectClass: directoryServerFeature
+oid: 1.3.6.1.4.1.4203.1.9.1.1
+cn: Sync Request Control
+aci: (targetattr != "aci")(version 3.0; acl "Sync Request Control"; allow( rea
+ d, search ) userdn = "ldap:///all";)
+
+dn: oid=2.16.840.1.113730.3.4.9,cn=features,cn=config
+objectClass: top
+objectClass: directoryServerFeature
+oid: 2.16.840.1.113730.3.4.9
+cn: VLV Request Control
+aci: (targetattr != "aci")(version 3.0; acl "VLV Request Control"; allow( read
+ , search, compare, proxy ) userdn = "ldap:///all";)
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190145Z
+modifyTimestamp: 20261105190145Z
+
+dn: oid=2.16.840.1.113730.3.5.7,cn=features,cn=config
+objectClass: top
+objectClass: directoryServerFeature
+cn: Bulk Import
+oid: 2.16.840.1.113730.3.5.7
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190145Z
+modifyTimestamp: 20261105190145Z
+
+dn: cn=dc\3Dipa\2Cdc\3Dg04\2Cdc\3Dci0144\2Cdc\3Dcr,cn=mapping tree,cn=config
+objectClass: top
+objectClass: extensibleObject
+objectClass: nsMappingTree
+cn: dc=ipa,dc=g04,dc=ci0144,dc=cr
+cn: dc\=ipa\,dc\=g04\,dc\=ci0144\,dc\=cr
+nsslapd-state: backend
+nsslapd-backend: userRoot
+creatorsName: cn=Directory Manager
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190234Z
+nsslapd-referral: ldap://ipa01.sjo.ipa.g04.ci0144.cr:389/dc%3Dipa%2Cdc%3Dg04%2
+ Cdc%3Dci0144%2Cdc%3Dcr
+numSubordinates: 1
+
+dn: cn=o\3Dipaca,cn=mapping tree,cn=config
+objectClass: top
+objectClass: extensibleObject
+objectClass: nsMappingTree
+cn: o=ipaca
+nsslapd-state: backend
+nsslapd-backend: ipaca
+creatorsName: cn=Directory Manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105191015Z
+nsslapd-referral: ldap://ipa01.sjo.ipa.g04.ci0144.cr:389/o%3Dipaca
+aci: (targetattr = "*")(version 3.0;acl "cert manager: Add Replication Agreeme
+ nts";allow (add) userdn = "ldap:///uid=pkidbuser,ou=people,o=ipaca";)
+aci: (targetattr = "*")(targetfilter="(|(objectclass=nsds5Replica)(objectclass
+ =nsds5replicationagreement)(objectclass=nsDSWindowsReplicationAgreement)(obje
+ ctClass=nsMappingTree))")(version 3.0; acl "cert manager: Modify Replication 
+ Agreements"; allow (read, write, search) userdn = "ldap:///uid=pkidbuser,ou=p
+ eople,o=ipaca";)
+aci: (targetattr = "*")(targetfilter="(|(objectclass=nsds5replicationagreement
+ )(objectclass=nsDSWindowsReplicationAgreement))")(version 3.0;acl "cert manag
+ er: Remove Replication Agreements";allow (delete) userdn = "ldap:///uid=pkidb
+ user,ou=people,o=ipaca";)
+numSubordinates: 1
+
+dn: cn=7-bit check,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: 7-bit check
+nsslapd-pluginPath: libattr-unique-plugin
+nsslapd-pluginInitfunc: NS7bitAttr_Init
+nsslapd-pluginType: betxnpreoperation
+nsslapd-pluginEnabled: on
+nsslapd-pluginarg0: uid
+nsslapd-pluginarg1: mail
+nsslapd-pluginarg2: ,
+nsslapd-pluginarg3: dc=ipa,dc=g04,dc=ci0144,dc=cr
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: NS7bitAttr
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Enforce  7-bit clean attribute values
+
+dn: cn=Account Policy Plugin,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Account Policy Plugin
+nsslapd-pluginPath: libacctpolicy-plugin
+nsslapd-pluginInitfunc: acct_policy_init
+nsslapd-pluginType: object
+nsslapd-pluginEnabled: off
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: none
+nsslapd-pluginarg0: cn=config,cn=Account Policy Plugin,cn=plugins,cn=config
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+numSubordinates: 1
+
+dn: cn=Account Usability Plugin,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Account Usability Plugin
+nsslapd-pluginPath: libacctusability-plugin
+nsslapd-pluginInitfunc: auc_init
+nsslapd-pluginType: preoperation
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: Account Usability Control
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Account Usability Control plugin
+
+dn: cn=ACL Plugin,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: ACL Plugin
+nsslapd-pluginPath: libacl-plugin
+nsslapd-pluginInitfunc: acl_init
+nsslapd-pluginType: accesscontrol
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: acl
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: acl access check plugin
+
+dn: cn=ACL preoperation,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: ACL preoperation
+nsslapd-pluginPath: libacl-plugin
+nsslapd-pluginInitfunc: acl_preopInit
+nsslapd-pluginType: preoperation
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: acl
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: acl access check plugin
+
+dn: cn=Alias Entries,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Alias Entries
+nsslapd-pluginPath: libalias-entries-plugin
+nsslapd-pluginInitfunc: alias_entry_init
+nsslapd-pluginType: preoperation
+nsslapd-pluginEnabled: off
+nsslapd-pluginDescription: none
+nsslapd-pluginVendor: none
+nsslapd-pluginVersion: none
+nsslapd-pluginId: none
+
+dn: cn=attribute uniqueness,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: attribute uniqueness
+nsslapd-pluginPath: libattr-unique-plugin
+nsslapd-pluginInitfunc: NSUniqueAttr_Init
+nsslapd-pluginType: betxnpreoperation
+nsslapd-pluginEnabled: off
+uniqueness-attribute-name: uid
+uniqueness-subtrees: dc=ipa,dc=g04,dc=ci0144,dc=cr
+uniqueness-across-all-subtrees: off
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+
+dn: cn=Auto Membership Plugin,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Auto Membership Plugin
+nsslapd-pluginPath: libautomember-plugin
+nsslapd-pluginInitfunc: automember_init
+nsslapd-pluginType: betxnpreoperation
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-type: database
+automemberprocessmodifyops: on
+nsslapd-pluginId: Auto Membership
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Auto Membership plugin
+nsslapd-pluginConfigArea: cn=automember,cn=etc,dc=ipa,dc=g04,dc=ci0144,dc=cr
+modifiersName: cn=Directory Manager
+modifyTimestamp: 20261105190225Z
+
+dn: cn=Binary Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Binary Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: bin_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: bin-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: binary attribute syntax plugin
+
+dn: cn=Bit String Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Bit String
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: bitstring_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: bitstring-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Bit String attribute syntax plugin
+
+dn: cn=Bitwise Plugin,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Bitwise Plugin
+nsslapd-pluginPath: libbitwise-plugin
+nsslapd-pluginInitfunc: bitwise_init
+nsslapd-pluginType: matchingRule
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: bitwise
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: bitwise match plugin
+
+dn: cn=Boolean Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Boolean Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: boolean_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: boolean-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Boolean attribute syntax plugin
+
+dn: cn=Case Exact String Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Case Exact String Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: ces_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: ces-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: caseExactString attribute syntax plugin
+
+dn: cn=Case Ignore String Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Case Ignore String Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: cis_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: directorystring-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: DirectoryString attribute syntax plugin
+
+dn: cn=chaining database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: chaining database
+nsslapd-pluginPath: libchainingdb-plugin
+nsslapd-pluginInitfunc: chaining_back_init
+nsslapd-pluginType: database
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: chaining database
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: LDAP chaining backend database plugin
+numSubordinates: 2
+
+dn: cn=Class of Service,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Class of Service
+nsslapd-pluginPath: libcos-plugin
+nsslapd-pluginInitfunc: cos_init
+nsslapd-pluginType: object
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-type: database
+nsslapd-plugin-depends-on-named: State Change Plugin
+nsslapd-plugin-depends-on-named: Views
+nsslapd-pluginId: cos
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: class of service plugin
+
+dn: cn=Content Synchronization,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Content Synchronization
+nsslapd-pluginPath: libcontentsync-plugin
+nsslapd-pluginInitfunc: sync_init
+nsslapd-pluginType: object
+nsslapd-pluginEnabled: off
+nsslapd-pluginbetxn: on
+nsslapd-plugin-depends-on-type: database
+nsslapd-plugin-depends-on-named: Retro Changelog Plugin
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+
+dn: cn=Country String Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Country String Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: country_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: countrystring-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Country String attribute syntax plugin
+
+dn: cn=Delivery Method Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Delivery Method Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: delivery_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: delivery-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Delivery Method attribute syntax plugin
+
+dn: cn=deref,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+objectClass: nsContainer
+cn: deref
+nsslapd-pluginPath: libderef-plugin
+nsslapd-pluginInitfunc: deref_init
+nsslapd-pluginType: preoperation
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: Dereference
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Dereference plugin
+
+dn: cn=Distinguished Name Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Distinguished Name Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: dn_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: dn-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: distinguished name attribute syntax plugin
+
+dn: cn=Distributed Numeric Assignment Plugin,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+objectClass: nsContainer
+cn: Distributed Numeric Assignment Plugin
+nsslapd-pluginInitfunc: dna_init
+nsslapd-pluginType: bepreoperation
+nsslapd-pluginEnabled: on
+nsslapd-pluginPath: libdna-plugin
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: Distributed Numeric Assignment
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Distributed Numeric Assignment plugin
+modifiersName: cn=Directory Manager
+modifyTimestamp: 20261105190225Z
+numSubordinates: 2
+
+dn: cn=Enhanced Guide Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Enhanced Guide Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: enhancedguide_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: enhancedguide-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Enhanced Guide attribute syntax plugin
+
+dn: cn=entryuuid,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: entryuuid
+nsslapd-pluginPath: libentryuuid-plugin
+nsslapd-pluginInitfunc: entryuuid_plugin_init
+nsslapd-pluginType: betxnpreoperation
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190145Z
+modifyTimestamp: 20261105190145Z
+
+dn: cn=entryuuid_syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: entryuuid_syntax
+nsslapd-pluginPath: libentryuuid-syntax-plugin
+nsslapd-pluginInitfunc: entryuuid_syntax_plugin_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105190145Z
+modifyTimestamp: 20261105190145Z
+
+dn: cn=Facsimile Telephone Number Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Facsimile Telephone Number Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: facsimile_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: facsimile-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Facsimile Telephone Number attribute syntax plugin
+
+dn: cn=Fax Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Fax Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: fax_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: fax-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Fax attribute syntax plugin
+
+dn: cn=Generalized Time Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Generalized Time Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: time_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: time-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: GeneralizedTime attribute syntax plugin
+
+dn: cn=Guide Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Guide Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: guide_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: guide-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Guide attribute syntax plugin
+
+dn: cn=In Chain,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: In Chain
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: inchain_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: inchain-matching-rule
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: inchain matching rule plugin
+
+dn: cn=Integer Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Integer Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: int_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: int-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: integer attribute syntax plugin
+
+dn: cn=Internationalization Plugin,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Internationalization Plugin
+nsslapd-pluginPath: libcollation-plugin
+nsslapd-pluginInitfunc: orderingRule_init
+nsslapd-pluginType: matchingRule
+nsslapd-pluginEnabled: on
+nsslapd-pluginarg0: /etc/dirsrv/slapd-IPA-G04-CI0144-CR/slapd-collations.conf
+nsslapd-pluginId: orderingrule
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: internationalized ordering rule plugin
+
+dn: cn=IPA DNS,cn=plugins,cn=config
+objectClass: top
+objectClass: nsslapdPlugin
+objectClass: extensibleObject
+cn: IPA DNS
+nsslapd-pluginDescription: IPA DNS support plugin
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: ipa_dns
+nsslapd-pluginInitfunc: ipadns_init
+nsslapd-pluginPath: libipa_dns.so
+nsslapd-pluginType: preoperation
+nsslapd-pluginVendor: Red Hat, Inc.
+nsslapd-pluginVersion: 1.0
+nsslapd-plugin-depends-on-type: database
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190155Z
+modifyTimestamp: 20261105190155Z
+
+dn: cn=IPA Graceperiod,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: IPA Graceperiod
+nsslapd-pluginPath: libipa_graceperiod
+nsslapd-pluginInitfunc: ipagraceperiod_init
+nsslapd-pluginType: object
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: IPA Graceperiod
+nsslapd-pluginVersion: 1.0
+nsslapd-pluginVendor: Red Hat, Inc.
+nsslapd-pluginDescription: IPA Graceperiod plugin
+nsslapd-plugin-depends-on-type: database
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190156Z
+modifyTimestamp: 20261105190156Z
+
+dn: cn=IPA Kerberos Principal Match,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: IPA Kerberos Principal Match
+nsslapd-pluginPath: libipa_krbprinc_mr
+nsslapd-pluginInitfunc: ipa_krbprinc_mr_init
+nsslapd-pluginType: matchingRule
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: ipa-krbprinc-mr
+nsslapd-pluginVersion: 1.0
+nsslapd-pluginVendor: Red Hat, Inc.
+nsslapd-pluginDescription: Kerberos principal matching rule plugin
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190154Z
+modifyTimestamp: 20261105190154Z
+
+dn: cn=IPA Lockout,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: IPA Lockout
+nsslapd-pluginPath: libipa_lockout
+nsslapd-pluginInitfunc: ipalockout_init
+nsslapd-pluginType: object
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: IPA Lockout
+nsslapd-pluginVersion: 1.0
+nsslapd-pluginVendor: Red Hat, Inc.
+nsslapd-pluginDescription: IPA Lockout plugin
+nsslapd-plugin-depends-on-type: database
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190156Z
+modifyTimestamp: 20261105190156Z
+
+dn: cn=IPA MODRDN,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: IPA MODRDN
+nsslapd-pluginPath: libipa_modrdn
+nsslapd-pluginInitfunc: ipamodrdn_init
+nsslapd-pluginType: betxnpostoperation
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: IPA MODRDN
+nsslapd-pluginVersion: 1.0
+nsslapd-pluginVendor: Red Hat, Inc.
+nsslapd-pluginDescription: IPA MODRDN plugin
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginprecedence: 60
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190155Z
+modifyTimestamp: 20261105190155Z
+numSubordinates: 2
+
+dn: cn=IPA SIDGEN,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: IPA SIDGEN
+nsslapd-pluginPath: libipa_sidgen
+nsslapd-pluginInitfunc: ipa_sidgen_init
+nsslapd-pluginType: postoperation
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: IPA SIDGEN postop plugin
+nsslapd-pluginVersion: FreeIPA/1.0
+nsslapd-pluginVendor: FreeIPA project
+nsslapd-pluginDescription: Add a SID to newly added or modified objects with u
+ id pr gid numbers
+nsslapd-plugin-depends-on-type: database
+nsslapd-basedn: dc=ipa,dc=g04,dc=ci0144,dc=cr
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190226Z
+modifyTimestamp: 20261105190226Z
+
+dn: cn=IPA Topology Configuration,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: IPA Topology Configuration
+nsslapd-pluginPath: libtopology
+nsslapd-pluginInitfunc: ipa_topo_init
+nsslapd-pluginType: object
+nsslapd-pluginEnabled: on
+nsslapd-topo-plugin-shared-config-base: cn=ipa,cn=etc,dc=ipa,dc=g04,dc=ci0144,
+ dc=cr
+nsslapd-topo-plugin-shared-replica-root: dc=ipa,dc=g04,dc=ci0144,dc=cr
+nsslapd-topo-plugin-shared-replica-root: o=ipaca
+nsslapd-topo-plugin-shared-binddngroup: cn=replication managers,cn=sysaccounts
+ ,cn=etc,dc=ipa,dc=g04,dc=ci0144,dc=cr
+nsslapd-topo-plugin-startup-delay: 20
+nsslapd-pluginId: ipa-topology-plugin
+nsslapd-plugin-depends-on-named: ldbm database
+nsslapd-plugin-depends-on-named: Multisupplier Replication Plugin
+nsslapd-pluginVersion: 1.0
+nsslapd-pluginVendor: freeipa
+nsslapd-pluginDescription: ipa-topology-plugin
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190156Z
+modifyTimestamp: 20261105190156Z
+
+dn: cn=IPA UUID,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: IPA UUID
+nsslapd-pluginPath: libipa_uuid
+nsslapd-pluginInitfunc: ipauuid_init
+nsslapd-pluginType: preoperation
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: IPA UUID
+nsslapd-pluginVersion: 1.0
+nsslapd-pluginVendor: Red Hat, Inc.
+nsslapd-pluginDescription: IPA UUID plugin
+nsslapd-plugin-depends-on-type: database
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190154Z
+modifyTimestamp: 20261105190154Z
+numSubordinates: 2
+
+dn: cn=IPA Version Replication,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: IPA Version Replication
+nsslapd-pluginPath: libipa_repl_version
+nsslapd-pluginInitfunc: repl_version_plugin_init
+nsslapd-pluginType: preoperation
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: ipa-repl-version-plugin
+nsslapd-pluginVersion: 1.0
+nsslapd-pluginVendor: Red Hat, Inc.
+nsslapd-pluginDescription: IPA Replication version plugin
+nsslapd-plugin-depends-on-type: database
+nsslapd-plugin-depends-on-named: Multisupplier Replication Plugin
+creatorsName: cn=Directory Manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190154Z
+modifyTimestamp: 20261105190207Z
+
+dn: cn=ipa-winsync,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: ipa-winsync
+nsslapd-pluginPath: libipa_winsync
+nsslapd-pluginInitfunc: ipa_winsync_plugin_init
+nsslapd-pluginDescription: ipa winsync plugin
+nsslapd-pluginId: ipa-winsync-plugin
+nsslapd-pluginVersion: FreeIPA/1.0
+nsslapd-pluginVendor: FreeIPA project
+nsslapd-pluginType: preoperation
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-type: database
+ipawinsyncrealmfilter: (objectclass=krbRealmContainer)
+ipawinsyncrealmattr: cn
+ipawinsyncnewentryfilter: (cn=ipaConfig)
+ipawinsyncnewuserocattr: ipauserobjectclasses
+ipawinsyncuserflatten: true
+ipawinsynchomedirattr: ipaHomesRootDir
+ipawinsyncloginshellattr: ipaDefaultLoginShell
+ipawinsyncdefaultgroupattr: ipaDefaultPrimaryGroup
+ipawinsyncdefaultgroupfilter: (gidNumber=*)(objectclass=posixGroup)(objectclas
+ s=groupOfNames)
+ipawinsyncacctdisable: both
+ipawinsyncforcesync: true
+ipawinsyncuserattr: uidNumber -1
+ipawinsyncuserattr: gidNumber -1
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190153Z
+modifyTimestamp: 20261105190153Z
+
+dn: cn=ipa_enrollment_extop,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: ipa_enrollment_extop
+nsslapd-pluginPath: libipa_enrollment_extop
+nsslapd-pluginInitfunc: ipaenrollment_init
+nsslapd-pluginType: extendedop
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: ipa-enrollment
+nsslapd-pluginVersion: IPA/2.0
+nsslapd-pluginVendor: IPA Project
+nsslapd-pluginDescription: IPA Enrollment Extended Operation plugin
+nsslapd-plugin-depends-on-type: database
+nsslapd-realmtree: dc=ipa,dc=g04,dc=ci0144,dc=cr
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190154Z
+modifyTimestamp: 20261105190154Z
+
+dn: cn=ipa_extdom_extop,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: ipa_extdom_extop
+nsslapd-pluginPath: libipa_extdom_extop
+nsslapd-pluginInitfunc: ipa_extdom_init
+nsslapd-pluginType: extendedop
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: IPA trusted domain ID mapper
+nsslapd-pluginVersion: FreeIPA/1.0
+nsslapd-pluginVendor: FreeIPA project
+nsslapd-pluginDescription: Support resolving IDs in trusted domains to names a
+ nd back
+nsslapd-plugin-depends-on-type: database
+nsslapd-basedn: dc=ipa,dc=g04,dc=ci0144,dc=cr
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190226Z
+modifyTimestamp: 20261105190226Z
+
+dn: cn=ipa_pwd_extop,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: ipa_pwd_extop
+nsslapd-pluginPath: libipa_pwd_extop
+nsslapd-pluginInitfunc: ipapwd_init
+nsslapd-pluginType: extendedop
+nsslapd-pluginbetxn: on
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: IPA Password Manager
+nsslapd-pluginVersion: FreeIPA/1.0
+nsslapd-pluginVendor: FreeIPA project
+nsslapd-pluginDescription: IPA Password Extended Operation plugin
+nsslapd-plugin-depends-on-type: database
+nsslapd-realmtree: dc=ipa,dc=g04,dc=ci0144,dc=cr
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190237Z
+modifyTimestamp: 20261105190237Z
+
+dn: cn=ipaUniqueID uniqueness,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: ipaUniqueID uniqueness
+nsslapd-pluginPath: libattr-unique-plugin
+nsslapd-pluginInitfunc: NSUniqueAttr_Init
+nsslapd-pluginType: preoperation
+nsslapd-pluginEnabled: on
+uniqueness-attribute-name: ipaUniqueID
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: NSUniqueAttr
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Enforce unique attribute values
+uniqueness-subtrees: dc=ipa,dc=g04,dc=ci0144,dc=cr
+uniqueness-exclude-subtrees: cn=staged users,cn=accounts,cn=provisioning,dc=ip
+ a,dc=g04,dc=ci0144,dc=cr
+uniqueness-across-all-subtrees: on
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190154Z
+modifyTimestamp: 20261105190154Z
+
+dn: cn=JPEG Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: JPEG Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: jpeg_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: jpeg-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: JPEG attribute syntax plugin
+
+dn: cn=kerberos name uniqueness,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: kerberos name uniqueness
+nsslapd-pluginPath: libattr-unique-plugin
+nsslapd-pluginInitfunc: NSUniqueAttr_Init
+nsslapd-pluginType: preoperation
+nsslapd-pluginEnabled: on
+uniqueness-attribute-name: krbPrincipalName:krbPrincipalMatch:
+uniqueness-attribute-name: ipaKrbPrincipalAlias:krbPrincipalMatch:
+uniqueness-attribute-name: krbCanonicalName:krbPrincipalMatch:
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: NSUniqueAttr
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Enforce unique attribute values
+uniqueness-subtrees: dc=ipa,dc=g04,dc=ci0144,dc=cr
+uniqueness-exclude-subtrees: cn=staged users,cn=accounts,cn=provisioning,dc=ip
+ a,dc=g04,dc=ci0144,dc=cr
+uniqueness-across-all-subtrees: on
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190154Z
+modifyTimestamp: 20261105190154Z
+
+dn: cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: ldbm database
+nsslapd-pluginPath: libback-ldbm
+nsslapd-pluginInitfunc: ldbm_back_init
+nsslapd-pluginType: database
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-type: Syntax
+nsslapd-plugin-depends-on-type: matchingRule
+nsslapd-pluginId: ldbm-backend
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: high-performance LDAP backend database plugin
+aci: (targetattr = "*")(version 3.0; acl "Cert Manager access for VLV searches
+ "; allow (read) userdn="ldap:///uid=pkidbuser,ou=people,o=ipaca";)
+modifiersName: cn=directory manager
+modifyTimestamp: 20261105191014Z
+numSubordinates: 4
+
+dn: cn=Linked Attributes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+objectClass: nsContainer
+cn: Linked Attributes
+nsslapd-pluginPath: liblinkedattrs-plugin
+nsslapd-pluginInitfunc: linked_attrs_init
+nsslapd-pluginType: betxnpreoperation
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: Linked Attributes
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Linked Attributes plugin
+
+dn: cn=Managed Entries,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+objectClass: nsContainer
+cn: Managed Entries
+nsslapd-pluginPath: libmanagedentries-plugin
+nsslapd-pluginInitfunc: mep_init
+nsslapd-pluginType: betxnpreoperation
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: Managed Entries
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Managed Entries plugin
+nsslapd-pluginConfigArea: cn=Definitions,cn=Managed Entries,cn=etc,dc=ipa,dc=g
+ 04,dc=ci0144,dc=cr
+modifiersName: cn=Directory Manager
+modifyTimestamp: 20261105190200Z
+
+dn: cn=MemberOf Plugin,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: MemberOf Plugin
+nsslapd-pluginPath: libmemberof-plugin
+nsslapd-pluginInitfunc: memberof_postop_init
+nsslapd-pluginType: betxnpostoperation
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-type: database
+memberofgroupattr: member
+memberofgroupattr: memberUser
+memberofgroupattr: memberHost
+memberofgroupattr: ipaOwner
+memberofattr: memberOf
+nsslapd-pluginId: memberof
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: memberof plugin
+modifiersName: cn=Directory Manager
+modifyTimestamp: 20261105190153Z
+
+dn: cn=Multisupplier Replication Plugin,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Multisupplier Replication Plugin
+nsslapd-pluginPath: libreplication-plugin
+nsslapd-pluginInitfunc: replication_multisupplier_plugin_init
+nsslapd-pluginType: object
+nsslapd-pluginbetxn: on
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-named: ldbm database
+nsslapd-plugin-depends-on-named: AES
+nsslapd-plugin-depends-on-named: Class of Service
+nsslapd-pluginId: replication-multisupplier
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Multi-supplier Replication Plugin
+
+dn: cn=Name And Optional UID Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Name And Optional UID Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: nameoptuid_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: nameoptuid-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Name And Optional UID attribute syntax plugin
+
+dn: cn=netgroup uniqueness,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: netgroup uniqueness
+nsslapd-pluginPath: libattr-unique-plugin
+nsslapd-pluginInitfunc: NSUniqueAttr_Init
+nsslapd-pluginType: preoperation
+nsslapd-pluginEnabled: on
+uniqueness-attribute-name: cn
+uniqueness-subtrees: cn=ng,cn=alt,dc=ipa,dc=g04,dc=ci0144,dc=cr
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: NSUniqueAttr
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Enforce unique attribute values
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190154Z
+modifyTimestamp: 20261105190154Z
+
+dn: cn=Numeric String Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Numeric String Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: numstr_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: numstr-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: numeric string attribute syntax plugin
+
+dn: cn=Octet String Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Octet String Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: octetstring_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: octetstring-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: octet string attribute syntax plugin
+
+dn: cn=OID Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: OID Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: oid_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: oid-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: OID attribute syntax plugin
+
+dn: cn=PAM Pass Through Auth,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+objectClass: pamConfig
+cn: PAM Pass Through Auth
+nsslapd-pluginPath: libpam-passthru-plugin
+nsslapd-pluginInitfunc: pam_passthruauth_init
+nsslapd-pluginType: betxnpreoperation
+nsslapd-pluginEnabled: off
+nsslapd-pluginloadglobal: true
+nsslapd-plugin-depends-on-type: database
+pamMissingSuffix: ALLOW
+pamExcludeSuffix: cn=config
+pamIDMapMethod: RDN
+pamIDAttr: notUsedWithRDNMethod
+pamFallback: FALSE
+pamSecure: TRUE
+pamService: ldapserver
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+
+dn: cn=Pass Through Authentication,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Pass Through Authentication
+nsslapd-pluginPath: libpassthru-plugin
+nsslapd-pluginInitfunc: passthruauth_init
+nsslapd-pluginType: preoperation
+nsslapd-pluginEnabled: off
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+
+dn: cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsContainer
+cn: Password Storage Schemes
+numSubordinates: 23
+
+dn: cn=Posix Winsync API,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Posix Winsync API
+nsslapd-pluginPath: libposix-winsync-plugin
+nsslapd-pluginInitfunc: posix_winsync_plugin_init
+nsslapd-pluginType: preoperation
+nsslapd-pluginEnabled: off
+nsslapd-plugin-depends-on-type: database
+posixwinsyncmssfuschema: false
+posixwinsyncmapmemberuid: true
+posixwinsyncmapnestedgrouping: false
+posixwinsynccreatememberoftask: false
+posixwinsynclowercaseuid: false
+nsslapd-pluginprecedence: 25
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+
+dn: cn=Postal Address Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Postal Address Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: postal_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: postaladdress-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Postal Address attribute syntax plugin
+
+dn: cn=Printable String Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Printable String Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: printable_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: printablestring-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Printable String attribtue syntax plugin
+
+dn: cn=referential integrity postoperation,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: referential integrity postoperation
+nsslapd-pluginPath: libreferint-plugin
+nsslapd-pluginInitfunc: referint_postop_init
+nsslapd-pluginType: betxnpostoperation
+nsslapd-pluginEnabled: on
+nsslapd-pluginprecedence: 40
+referint-update-delay: 0
+referint-logfile: /var/log/dirsrv/slapd-IPA-G04-CI0144-CR/referint
+referint-membership-attr: member
+referint-membership-attr: uniquemember
+referint-membership-attr: owner
+referint-membership-attr: seeAlso
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: referint
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: referential integrity plugin
+modifiersName: cn=Directory Manager
+modifyTimestamp: 20261105190200Z
+
+dn: cn=Retro Changelog Plugin,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Retro Changelog Plugin
+nsslapd-pluginPath: libretrocl-plugin
+nsslapd-pluginInitfunc: retrocl_plugin_init
+nsslapd-pluginType: object
+nsslapd-pluginbetxn: on
+nsslapd-pluginEnabled: off
+nsslapd-pluginprecedence: 25
+nsslapd-plugin-depends-on-type: database
+nsslapd-plugin-depends-on-named: Class of Service
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+
+dn: cn=Roles Plugin,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Roles Plugin
+nsslapd-pluginPath: libroles-plugin
+nsslapd-pluginInitfunc: roles_init
+nsslapd-pluginType: object
+nsslapd-pluginbetxn: on
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-type: database
+nsslapd-plugin-depends-on-named: State Change Plugin
+nsslapd-plugin-depends-on-named: Views
+nsslapd-pluginId: roles
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: roles plugin
+
+dn: cn=RootDN Access Control,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: rootDNPluginConfig
+cn: RootDN Access Control
+nsslapd-pluginPath: librootdn-access-plugin
+nsslapd-pluginInitfunc: rootdn_init
+nsslapd-pluginType: internalpreoperation
+nsslapd-pluginEnabled: off
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+
+dn: cn=Schema Reload,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Schema Reload
+nsslapd-pluginPath: libschemareload-plugin
+nsslapd-pluginInitfunc: schemareload_init
+nsslapd-pluginType: object
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: schemareload
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: task plugin to reload schema files
+
+dn: cn=Space Insensitive String Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Space Insensitive String Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: sicis_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled:
+nsslapd-pluginId: spaceinsensitivestring-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: space insensitive string attribute syntax plugin
+
+dn: cn=State Change Plugin,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: State Change Plugin
+nsslapd-pluginPath: libstatechange-plugin
+nsslapd-pluginInitfunc: statechange_init
+nsslapd-pluginType: betxnpostoperation
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: statechange
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: state change notification service plugin
+
+dn: cn=sudorule name uniqueness,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: sudorule name uniqueness
+nsslapd-pluginDescription: Enforce unique attribute values
+nsslapd-pluginPath: libattr-unique-plugin
+nsslapd-pluginInitfunc: NSUniqueAttr_Init
+nsslapd-pluginType: preoperation
+nsslapd-pluginEnabled: on
+uniqueness-attribute-name: cn
+uniqueness-subtrees: cn=sudorules,cn=sudo,dc=ipa,dc=g04,dc=ci0144,dc=cr
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: NSUniqueAttr
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190154Z
+modifyTimestamp: 20261105190154Z
+
+dn: cn=Syntax Validation Task,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Syntax Validation Task
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: syntax_validate_task_init
+nsslapd-pluginType: object
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+
+dn: cn=Telephone Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Telephone Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: tel_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: tele-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: telephoneNumber attribute syntax plugin
+
+dn: cn=Teletex Terminal Identifier Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Teletex Terminal Identifier Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: teletex_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: teletextermid-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Teletex Terminal Identifier attribute syntax plugin
+
+dn: cn=Telex Number Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Telex Number Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: telex_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: telex-syntax
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Telex Number attribute syntax plugin
+
+dn: cn=URI Syntax,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: URI Syntax
+nsslapd-pluginPath: libsyntax-plugin
+nsslapd-pluginInitfunc: uri_init
+nsslapd-pluginType: syntax
+nsslapd-pluginEnabled: off
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+
+dn: cn=USN,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: USN
+nsslapd-pluginPath: libusn-plugin
+nsslapd-pluginInitfunc: usn_init
+nsslapd-pluginType: object
+nsslapd-pluginEnabled: on
+nsslapd-pluginbetxn: on
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: USN
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: USN (Update Sequence Number) plugin
+modifiersName: cn=directory manager
+modifyTimestamp: 20261105190719Z
+
+dn: cn=Views,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: Views
+nsslapd-pluginPath: libviews-plugin
+nsslapd-pluginInitfunc: views_init
+nsslapd-pluginType: object
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-type: database
+nsslapd-plugin-depends-on-named: State Change Plugin
+nsslapd-pluginId: views
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: virtual directory information tree views plugin
+
+dn: cn=whoami,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: whoami
+nsslapd-pluginPath: libwhoami-plugin
+nsslapd-pluginInitfunc: whoami_init
+nsslapd-pluginType: extendedop
+nsslapd-pluginEnabled: on
+nsslapd-plugin-depends-on-type: database
+nsslapd-pluginId: whoami-plugin
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: whoami extended operation plugin
+
+dn: cn=consumerUpdatePolicy,cn=replSchema,cn=config
+objectClass: top
+objectClass: nsSchemaPolicy
+cn: consumerUpdatePolicy
+schemaUpdateObjectclassAccept: printer-uri-oid
+schemaUpdateAttributeAccept: 2.16.840.1.113730.3.1.2110
+creatorsName: cn=Multisupplier Replication Plugin,cn=plugins,cn=config
+modifiersName: cn=Multisupplier Replication Plugin,cn=plugins,cn=config
+createTimestamp: 20261105190147Z
+modifyTimestamp: 20261105190147Z
+
+dn: cn=supplierUpdatePolicy,cn=replSchema,cn=config
+objectClass: top
+objectClass: nsSchemaPolicy
+cn: supplierUpdatePolicy
+schemaUpdateObjectclassAccept: printer-uri-oid
+schemaUpdateAttributeAccept: 2.16.840.1.113730.3.1.2110
+creatorsName: cn=Multisupplier Replication Plugin,cn=plugins,cn=config
+modifiersName: cn=Multisupplier Replication Plugin,cn=plugins,cn=config
+createTimestamp: 20261105190147Z
+modifyTimestamp: 20261105190147Z
+
+dn: cn=mapping,cn=sasl,cn=config
+objectClass: top
+objectClass: nsContainer
+cn: mapping
+numSubordinates: 2
+
+dn: cn=abort cleanallruv,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: abort cleanallruv
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=automember abort rebuild,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: automember abort rebuild
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=automember export updates,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: automember export updates
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=automember map updates,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: automember map updates
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=automember rebuild membership,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: automember rebuild membership
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=backup,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: backup
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=cleanallruv,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: cleanallruv
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=compact db,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: compact db
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=csngen_test,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: csngen_test
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=entryuuid task,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: entryuuid task
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191207Z
+modifyTimestamp: 20261105191207Z
+
+dn: cn=export,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: export
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=fixup linked attributes,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: fixup linked attributes
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=fixup tombstones,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: fixup tombstones
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=import,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: import
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=index,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: index
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=memberof task,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: memberof task
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=reload ldapi mappings,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: reload ldapi mappings
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=restore,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: restore
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=schema reload task,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: schema reload task
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=syntax validate,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: syntax validate
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=sysconfig reload,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: sysconfig reload
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=upgradedb,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: upgradedb
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=USN tombstone cleanup task,cn=tasks,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: USN tombstone cleanup task
+creatorsName: cn=server,cn=plugins,cn=config
+modifiersName: cn=server,cn=plugins,cn=config
+createTimestamp: 20261105191208Z
+modifyTimestamp: 20261105191208Z
+
+dn: cn=replica,cn=dc\3Dipa\2Cdc\3Dg04\2Cdc\3Dci0144\2Cdc\3Dcr,cn=mapping tree,
+ cn=config
+objectClass: top
+objectClass: nsds5replica
+objectClass: extensibleobject
+cn: replica
+nsDS5ReplicaRoot: dc=ipa,dc=g04,dc=ci0144,dc=cr
+nsDS5ReplicaId: 3
+nsDS5ReplicaType: 3
+nsDS5Flags: 1
+nsDS5ReplicaBindDN: cn=replication manager,cn=config
+nsDS5ReplicaBindDNGroup: cn=replication managers,cn=sysaccounts,cn=etc,dc=ipa,
+ dc=g04,dc=ci0144,dc=cr
+nsds5ReplicaLegacyConsumer: off
+nsds5ReplicaReleaseTimeout: 20
+nsds5ReplicaBackoffMax: 3
+nsDS5ReplicaBindDnGroupCheckInterval: 2
+creatorsName: cn=Directory Manager
+modifiersName: cn=Multisupplier Replication Plugin,cn=plugins,cn=config
+createTimestamp: 20261105190213Z
+modifyTimestamp: 20261105191250Z
+nsState:: AwAAAAAAAAAx1exqAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAA==
+nsDS5ReplicaName: 6840120c-d94b11f1-a52bd90c-956f7e50
+numSubordinates: 1
+
+dn: cn=replica,cn=o\3Dipaca,cn=mapping tree,cn=config
+objectClass: top
+objectClass: nsds5replica
+objectClass: extensibleobject
+cn: replica
+nsDS5ReplicaRoot: o=ipaca
+nsDS5ReplicaId: 5
+nsDS5ReplicaType: 3
+nsDS5Flags: 1
+nsDS5ReplicaBindDN: cn=replication manager,cn=config
+nsDS5ReplicaBindDNGroup: cn=replication managers,cn=sysaccounts,cn=etc,dc=ipa,
+ dc=g04,dc=ci0144,dc=cr
+nsds5ReplicaLegacyConsumer: off
+nsds5ReplicaReleaseTimeout: 60
+nsds5ReplicaBackoffMax: 300
+nsDS5ReplicaBindDnGroupCheckInterval: 60
+creatorsName: cn=Directory Manager
+modifiersName: cn=Multisupplier Replication Plugin,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105191250Z
+nsState:: BQAAAAAAAAAw1exqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+nsDS5ReplicaName: ac33172f-d94b11f1-a52bd90c-956f7e50
+numSubordinates: 1
+
+dn: cn=config,cn=Account Policy Plugin,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: config
+alwaysrecordlogin: no
+
+dn: cn=config,cn=chaining database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: config
+nstransmittedcontrols: 2.16.840.1.113730.3.4.2
+nstransmittedcontrols: 2.16.840.1.113730.3.4.9
+nstransmittedcontrols: 1.2.840.113556.1.4.473
+nstransmittedcontrols: 1.3.6.1.4.1.1466.29539.12
+nspossiblechainingcomponents: cn=resource limits,cn=components,cn=config
+nspossiblechainingcomponents: cn=certificate-based authentication,cn=component
+ s,cn=config
+nspossiblechainingcomponents: cn=password policy,cn=components,cn=config
+nspossiblechainingcomponents: cn=sasl,cn=components,cn=config
+nspossiblechainingcomponents: cn=roles,cn=components,cn=config
+nspossiblechainingcomponents: cn=ACL Plugin,cn=plugins,cn=config
+nspossiblechainingcomponents: cn=old plugin,cn=plugins,cn=config
+nspossiblechainingcomponents: cn=referential integrity postoperation,cn=plugin
+ s,cn=config
+nspossiblechainingcomponents: cn=attribute uniqueness,cn=plugins,cn=config
+
+dn: cn=default instance config,cn=chaining database,cn=plugins,cn=config
+nsbindconnectionslimit: 3
+nsoperationconnectionslimit: 20
+nsabandonedsearchcheckinterval: 1
+nsconcurrentbindlimit: 10
+nsconcurrentoperationslimit: 2
+nsproxiedauthorization: on
+nsconnectionlife: 0
+nsbindtimeout: 15
+nsreferralonscopedsearch: off
+nschecklocalaci: off
+nsbindretrylimit: 3
+nsslapd-sizelimit: 2000
+nsslapd-timelimit: 3600
+nshoplimit: 10
+nsmaxresponsedelay: 60
+nsmaxtestresponsedelay: 15
+nsusestarttls: off
+objectClass: top
+objectClass: extensibleObject
+cn: default instance config
+creatorsName: cn=chaining database,cn=plugins,cn=config
+modifiersName: cn=chaining database,cn=plugins,cn=config
+createTimestamp: 20261105190147Z
+modifyTimestamp: 20261105190147Z
+
+dn: cn=Posix IDs,cn=Distributed Numeric Assignment Plugin,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: Posix IDs
+dnaType: uidNumber
+dnaType: gidNumber
+dnaNextValue: 1101
+dnaMaxValue: 1100
+dnaMagicRegen: -1
+dnaFilter: (|(objectClass=posixAccount)(objectClass=posixGroup)(objectClass=ip
+ aIDobject))
+dnaScope: dc=ipa,dc=g04,dc=ci0144,dc=cr
+dnaThreshold: 500
+dnaSharedCfgDN: cn=posix-ids,cn=dna,cn=ipa,cn=etc,dc=ipa,dc=g04,dc=ci0144,dc=c
+ r
+dnaExcludeScope: cn=provisioning,dc=ipa,dc=g04,dc=ci0144,dc=cr
+dnaRemoteBindMethod: SASL/GSSAPI
+dnaRemoteConnProtocol: LDAP
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190225Z
+modifyTimestamp: 20261105190226Z
+aci: (targetattr = "dnaNextRange || dnaNextValue || dnaMaxValue")(version 3.0;
+ acl "permission:Modify DNA Range";allow (write) groupdn = "ldap:///cn=Modify 
+ DNA Range,cn=permissions,cn=pbac,dc=ipa,dc=g04,dc=ci0144,dc=cr";)
+
+dn: cn=Subordinate IDs,cn=Distributed Numeric Assignment Plugin,cn=plugins,cn=
+ config
+objectClass: top
+objectClass: extensibleObject
+cn: Subordinate IDs
+dnaType: ipasubuidnumber
+dnaType: ipasubgidnumber
+dnaNextValue: 2147483648
+dnaMaxValue: 4294836224
+dnaMagicRegen: -1
+dnaFilter: (objectClass=ipaSubordinateId)
+dnaScope: dc=ipa,dc=g04,dc=ci0144,dc=cr
+dnaThreshold: 500
+dnaSharedCfgDN: cn=subordinate-ids,cn=dna,cn=ipa,cn=etc,dc=ipa,dc=g04,dc=ci014
+ 4,dc=cr
+dnaExcludeScope: cn=provisioning,dc=ipa,dc=g04,dc=ci0144,dc=cr
+dnaInterval: 65536
+dnaRemoteBindMethod: SASL/GSSAPI
+dnaRemoteConnProtocol: LDAP
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190225Z
+modifyTimestamp: 20261105190225Z
+
+dn: cn=Kerberos Canonical Name,cn=IPA MODRDN,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: Kerberos Canonical Name
+ipamodrdnsourceattr: uid
+ipamodrdntargetattr: krbCanonicalName
+ipamodrdnsuffix: @IPA.G04.CI0144.CR
+ipamodrdnfilter: (&(objectclass=posixaccount)(objectclass=krbPrincipalAux))
+ipamodrdnscope: dc=ipa,dc=g04,dc=ci0144,dc=cr
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190155Z
+modifyTimestamp: 20261105190155Z
+
+dn: cn=Kerberos Principal Name,cn=IPA MODRDN,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: Kerberos Principal Name
+ipamodrdnsourceattr: uid
+ipamodrdntargetattr: krbPrincipalName
+ipamodrdnsuffix: @IPA.G04.CI0144.CR
+ipamodrdnfilter: (&(objectclass=posixaccount)(objectclass=krbPrincipalAux))
+ipamodrdnscope: dc=ipa,dc=g04,dc=ci0144,dc=cr
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190155Z
+modifyTimestamp: 20261105190155Z
+
+dn: cn=IPA Unique IDs,cn=IPA UUID,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: IPA Unique IDs
+ipauuidattr: ipaUniqueID
+ipauuidmagicregen: autogenerate
+ipauuidfilter: (|(objectclass=ipaObject)(objectclass=ipaAssociation))
+ipauuidscope: dc=ipa,dc=g04,dc=ci0144,dc=cr
+ipauuidenforce: TRUE
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190154Z
+modifyTimestamp: 20261105190154Z
+
+dn: cn=IPK11 Unique IDs,cn=IPA UUID,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: IPK11 Unique IDs
+ipauuidattr: ipk11UniqueID
+ipauuidmagicregen: autogenerate
+ipauuidfilter: (objectclass=ipk11Object)
+ipauuidscope: dc=ipa,dc=g04,dc=ci0144,dc=cr
+ipauuidenforce: FALSE
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190155Z
+modifyTimestamp: 20261105190155Z
+
+dn: cn=config,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+modifyTimestamp: 20261105190147Z
+numSubordinates: 2
+nsslapd-lookthroughlimit: 5000
+nsslapd-mode: 600
+nsslapd-idlistscanlimit: 2147483646
+nsslapd-directory: /var/lib/dirsrv/slapd-IPA-G04-CI0144-CR/db
+nsslapd-import-cachesize: 16777216
+nsslapd-idl-switch: new
+nsslapd-search-bypass-filter-test: on
+nsslapd-search-use-vlv-index: on
+nsslapd-exclude-from-export: entrydn entryid dncomp parentid numSubordinates t
+ ombstonenumsubordinates entryusn
+nsslapd-serial-lock: on
+nsslapd-subtree-rename-switch: on
+nsslapd-pagedlookthroughlimit: 0
+nsslapd-pagedidlistscanlimit: 0
+nsslapd-rangelookthroughlimit: 5000
+nsslapd-backend-opt-level: 1
+nsslapd-backend-implement: bdb
+nsslapd-dynamic-lists-enabled: off
+nsslapd-dynamic-lists-attr: member
+nsslapd-dynamic-lists-oc: groupOfUrls
+nsslapd-dynamic-lists-url-attr: memberURL
+
+dn: cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+objectClass: nsBackendInstance
+cn: ipaca
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+numSubordinates: 5
+nsslapd-suffix: o=ipaca
+nsslapd-cachesize: -1
+nsslapd-cachememsize: 201326592
+nsslapd-readonly: off
+nsslapd-require-index: off
+nsslapd-require-internalop-index: off
+nsslapd-dncachememsize: 67108864
+nsslapd-directory: /var/lib/dirsrv/slapd-IPA-G04-CI0144-CR/db/ipaca
+
+dn: cn=monitor,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: monitor
+numSubordinates: 1
+
+dn: cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+objectClass: nsBackendInstance
+cn: userRoot
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190226Z
+aci: (targetattr = "nsslapd-readonly")(version 3.0; acl "Allow marking the dat
+ abase readonly"; allow (write) groupdn = "ldap:///cn=Remove Replication Agree
+ ments,cn=permissions,cn=pbac,dc=ipa,dc=g04,dc=ci0144,dc=cr";)
+numSubordinates: 5
+nsslapd-suffix: dc=ipa,dc=g04,dc=ci0144,dc=cr
+nsslapd-cachesize: -1
+nsslapd-cachememsize: 201326592
+nsslapd-readonly: off
+nsslapd-require-index: off
+nsslapd-require-internalop-index: off
+nsslapd-dncachememsize: 67108864
+nsslapd-directory: /var/lib/dirsrv/slapd-IPA-G04-CI0144-CR/db/userRoot
+
+dn: cn=AES,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: extensibleObject
+cn: AES
+nsslapd-pluginPath: libpbe-plugin
+nsslapd-pluginInitfunc: aes_init
+nsslapd-pluginType: reverpwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginarg0: nsmultiplexorcredentials
+nsslapd-pluginarg1: nsds5ReplicaCredentials
+nsslapd-pluginarg2: nsds5ReplicaBootstrapCredentials
+nsslapd-pluginId: aes-storage-scheme
+nsslapd-pluginprecedence: 1
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: AES storage scheme plugin
+
+dn: cn=CLEAR,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: CLEAR
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: clear_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: clear-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: No encryption (CLEAR)
+
+dn: cn=CRYPT,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: CRYPT
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: crypt_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: crypt-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Unix crypt algorithm (CRYPT)
+
+dn: cn=CRYPT-MD5,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: CRYPT-MD5
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: crypt_md5_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: crypt-md5-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Unix crypt algorithm (CRYPT-MD5)
+
+dn: cn=CRYPT-SHA256,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: CRYPT-SHA256
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: crypt_sha256_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: crypt-sha256-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Unix crypt algorithm (CRYPT-SHA256)
+
+dn: cn=CRYPT-SHA512,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: CRYPT-SHA512
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: crypt_sha512_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: crypt-sha512-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Unix crypt algorithm (CRYPT-SHA512)
+
+dn: cn=GOST_YESCRYPT,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: GOST_YESCRYPT
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: gost_yescrypt_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: gost-yescrypt-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Yescrypt KDF algorithm (Streebog256)
+
+dn: cn=MD5,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: MD5
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: md5_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: md5-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: MD5 hash algorithm (MD5)
+
+dn: cn=NS-MTA-MD5,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: NS-MTA-MD5
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: ns_mta_md5_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: NS-MTA-MD5-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Netscape MD5 (NS-MTA-MD5)
+
+dn: cn=PBKDF2,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: pwdPBKDF2PluginConfig
+cn: PBKDF2
+nsslapd-pluginPath: libpwdchan-plugin
+nsslapd-pluginInitfunc: pwdchan_pbkdf2_plugin_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+
+dn: cn=PBKDF2-SHA1,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: pwdPBKDF2PluginConfig
+cn: PBKDF2-SHA1
+nsslapd-pluginPath: libpwdchan-plugin
+nsslapd-pluginInitfunc: pwdchan_pbkdf2_sha1_plugin_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+
+dn: cn=PBKDF2-SHA256,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: pwdPBKDF2PluginConfig
+cn: PBKDF2-SHA256
+nsslapd-pluginPath: libpwdchan-plugin
+nsslapd-pluginInitfunc: pwdchan_pbkdf2_sha256_plugin_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+
+dn: cn=PBKDF2-SHA512,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+objectClass: pwdPBKDF2PluginConfig
+cn: PBKDF2-SHA512
+nsslapd-pluginPath: libpwdchan-plugin
+nsslapd-pluginInitfunc: pwdchan_pbkdf2_sha512_plugin_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: none
+nsslapd-pluginVersion: none
+nsslapd-pluginVendor: none
+nsslapd-pluginDescription: none
+
+dn: cn=PBKDF2_SHA256,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: PBKDF2_SHA256
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: pbkdf2_sha256_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: pbkdf2-sha256-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Salted PBKDF2 SHA256 hash algorithm (PBKDF2_SHA256)
+
+dn: cn=SHA,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: SHA
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: sha_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: sha-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Secure Hashing Algorithm (SHA)
+
+dn: cn=SHA256,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: SHA256
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: sha256_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: sha256-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Secure Hashing Algorithm (SHA256)
+
+dn: cn=SHA384,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: SHA384
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: sha384_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: sha384-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Secure Hashing Algorithm (SHA384)
+
+dn: cn=SHA512,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: SHA512
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: sha512_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: sha512-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Secure Hashing Algorithm (SHA512)
+
+dn: cn=SMD5,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: SMD5
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: smd5_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: smd5-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Salted MD5 hash algorithm (SMD5)
+
+dn: cn=SSHA,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: SSHA
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: ssha_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: ssha-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Salted Secure Hashing Algorithm (SSHA)
+
+dn: cn=SSHA256,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: SSHA256
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: ssha256_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: ssha256-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Salted Secure Hashing Algorithm (SSHA256)
+
+dn: cn=SSHA384,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: SSHA384
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: ssha384_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: ssha384-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Salted Secure Hashing Algorithm (SSHA384)
+
+dn: cn=SSHA512,cn=Password Storage Schemes,cn=plugins,cn=config
+objectClass: top
+objectClass: nsSlapdPlugin
+cn: SSHA512
+nsslapd-pluginPath: libpwdstorage-plugin
+nsslapd-pluginInitfunc: ssha512_pwd_storage_scheme_init
+nsslapd-pluginType: pwdstoragescheme
+nsslapd-pluginEnabled: on
+nsslapd-pluginId: ssha512-password-storage-scheme
+nsslapd-pluginVersion: 2.8.0
+nsslapd-pluginVendor: 389 Project
+nsslapd-pluginDescription: Salted Secure Hashing Algorithm (SSHA512)
+
+dn: cn=Full Principal,cn=mapping,cn=sasl,cn=config
+objectClass: top
+objectClass: nsSaslMapping
+cn: Full Principal
+nsSaslMapRegexString: \(.*\)@\(.*\)
+nsSaslMapBaseDNTemplate: dc=ipa,dc=g04,dc=ci0144,dc=cr
+nsSaslMapFilterTemplate: (krbPrincipalName=\1@\2)
+nsSaslMapPriority: 10
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190224Z
+modifyTimestamp: 20261105190224Z
+
+dn: cn=Name Only,cn=mapping,cn=sasl,cn=config
+objectClass: top
+objectClass: nsSaslMapping
+cn: Name Only
+nsSaslMapRegexString: ^[^:@]+$
+nsSaslMapBaseDNTemplate: dc=ipa,dc=g04,dc=ci0144,dc=cr
+nsSaslMapFilterTemplate: (krbPrincipalName=&@IPA.G04.CI0144.CR)
+nsSaslMapPriority: 10
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190224Z
+modifyTimestamp: 20261105190224Z
+
+dn: cn=meToipa01.sjo.ipa.g04.ci0144.cr,cn=replica,cn=dc\3Dipa\2Cdc\3Dg04\2Cdc\
+ 3Dci0144\2Cdc\3Dcr,cn=mapping tree,cn=config
+objectClass: nsds5replicationagreement
+objectClass: top
+objectClass: ipaReplTopoManagedAgreement
+cn: meToipa01.sjo.ipa.g04.ci0144.cr
+nsDS5ReplicaHost: ipa01.sjo.ipa.g04.ci0144.cr
+nsDS5ReplicaPort: 389
+nsds5replicaTimeout: 120
+nsDS5ReplicaRoot: dc=ipa,dc=g04,dc=ci0144,dc=cr
+description: me to ipa01.sjo.ipa.g04.ci0144.cr
+nsDS5ReplicatedAttributeList: (objectclass=*) $ EXCLUDE memberof idnssoaserial
+  entryusn krblastsuccessfulauth krblastfailedauth krbloginfailedcount passwor
+ dgraceusertime
+nsDS5ReplicaTransportInfo: LDAP
+nsDS5ReplicaBindMethod: SASL/GSSAPI
+nsds5ReplicaStripAttrs: modifiersName modifyTimestamp internalModifiersName in
+ ternalModifyTimestamp
+creatorsName: cn=Directory Manager
+modifiersName: cn=Multisupplier Replication Plugin,cn=plugins,cn=config
+createTimestamp: 20261105190214Z
+modifyTimestamp: 20261105191249Z
+nsDS5ReplicatedAttributeListTotal: (objectclass=*) $ EXCLUDE entryusn krblasts
+ uccessfulauth krblastfailedauth krbloginfailedcount passwordgraceusertime
+nsds50ruv: {replicageneration} 6aecd2b5000000040000
+nsds50ruv: {replica 4 ldap://ipa01.sjo.ipa.g04.ci0144.cr:389} 6aecd2b600000004
+ 0000 6aecd508000000040000
+nsds50ruv: {replica 3 ldap://ipa01.lim.ipa.g04.ci0144.cr:389} 6aecd2bf00000003
+ 0000 6aecd526000400030000
+nsruvReplicaLastModified: {replica 4 ldap://ipa01.sjo.ipa.g04.ci0144.cr:389} 0
+ 0000000
+nsruvReplicaLastModified: {replica 3 ldap://ipa01.lim.ipa.g04.ci0144.cr:389} 0
+ 0000000
+ipaReplTopoManagedAgreementState: managed agreement - controlled by topology p
+ lugin
+
+dn: cn=caToipa01.sjo.ipa.g04.ci0144.cr,cn=replica,cn=o\3Dipaca,cn=mapping tree
+ ,cn=config
+objectClass: nsds5replicationagreement
+objectClass: top
+objectClass: ipaReplTopoManagedAgreement
+cn: caToipa01.sjo.ipa.g04.ci0144.cr
+nsDS5ReplicaHost: ipa01.sjo.ipa.g04.ci0144.cr
+nsDS5ReplicaPort: 389
+nsds5replicaTimeout: 120
+nsDS5ReplicaRoot: o=ipaca
+description: me to ipa01.sjo.ipa.g04.ci0144.cr
+nsDS5ReplicatedAttributeList: (objectclass=*) $ EXCLUDE memberof idnssoaserial
+  entryusn krblastsuccessfulauth krblastfailedauth krbloginfailedcount passwor
+ dgraceusertime
+nsDS5ReplicaTransportInfo: LDAP
+nsDS5ReplicaBindMethod: SASL/GSSAPI
+nsds5ReplicaStripAttrs: modifiersName modifyTimestamp internalModifiersName in
+ ternalModifyTimestamp
+creatorsName: cn=Directory Manager
+modifiersName: cn=Multisupplier Replication Plugin,cn=plugins,cn=config
+createTimestamp: 20261105190429Z
+modifyTimestamp: 20261105191250Z
+nsDS5ReplicatedAttributeListTotal: (objectclass=*) $ EXCLUDE entryusn krblasts
+ uccessfulauth krblastfailedauth krbloginfailedcount passwordgraceusertime
+ipaReplTopoManagedAgreementState: managed agreement - controlled by topology p
+ lugin
+nsds50ruv: {replicageneration} 6aecd33c000000060000
+nsds50ruv: {replica 6 ldap://ipa01.sjo.ipa.g04.ci0144.cr:389} 6aecd34000000006
+ 0000 6aecd52e000300060000
+nsds50ruv: {replica 5 ldap://ipa01.lim.ipa.g04.ci0144.cr:389} 6aecd34400010005
+ 0000 6aecd4e9000200050000
+nsruvReplicaLastModified: {replica 6 ldap://ipa01.sjo.ipa.g04.ci0144.cr:389} 0
+ 0000000
+nsruvReplicaLastModified: {replica 5 ldap://ipa01.lim.ipa.g04.ci0144.cr:389} 0
+ 0000000
+
+dn: cn=bdb,cn=config,cn=ldbm database,cn=plugins,cn=config
+objectClass: extensibleobject
+objectClass: top
+cn: bdb
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190147Z
+modifyTimestamp: 20261105190156Z
+nsslapd-dbcachesize: 89510092
+nsslapd-db-logdirectory: /var/lib/dirsrv/slapd-IPA-G04-CI0144-CR/db
+nsslapd-db-durable-transaction: on
+nsslapd-db-transaction-wait: off
+nsslapd-db-checkpoint-interval: 60
+nsslapd-db-compactdb-interval: 2592000
+nsslapd-db-compactdb-time: 23:59
+nsslapd-db-compactdb-starttime: 1793905316
+nsslapd-db-transaction-batch-val: 0
+nsslapd-db-transaction-batch-min-wait: 50
+nsslapd-db-transaction-batch-max-wait: 50
+nsslapd-db-logbuf-size: 0
+nsslapd-db-locks: 50000
+nsslapd-db-private-import-mem: on
+nsslapd-db-home-directory: /dev/shm/slapd-IPA-G04-CI0144-CR
+nsslapd-import-cache-autosize: -1
+nsslapd-cache-autosize: 25
+nsslapd-cache-autosize-split: 25
+nsslapd-import-cachesize: 16777216
+nsslapd-search-bypass-filter-test: on
+nsslapd-serial-lock: on
+nsslapd-db-deadlock-policy: 9
+nsslapd-db-locks-monitoring-enabled: on
+nsslapd-db-locks-monitoring-threshold: 90
+nsslapd-db-locks-monitoring-pause: 500
+
+dn: cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: default indexes
+numSubordinates: 29
+
+dn: cn=changelog,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: changelog
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+nsslapd-changelogmaxage: 30d
+
+dn: cn=encrypted attribute keys,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: encrypted attribute keys
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+numSubordinates: 2
+
+dn: cn=encrypted attributes,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: encrypted attributes
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: index
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+numSubordinates: 65
+
+dn: cn=monitor,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: monitor
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=database,cn=monitor,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: database
+
+dn: cn=changelog,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: changelog
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190213Z
+modifyTimestamp: 20261105190213Z
+nsslapd-changelogmaxage: 30d
+
+dn: cn=encrypted attribute keys,cn=userRoot,cn=ldbm database,cn=plugins,cn=con
+ fig
+objectClass: top
+objectClass: extensibleObject
+cn: encrypted attribute keys
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+numSubordinates: 2
+
+dn: cn=encrypted attributes,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: encrypted attributes
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: index
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+numSubordinates: 94
+
+dn: cn=monitor,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: monitor
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=aci,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: aci
+nsSystemIndex: true
+nsIndexType: pres
+
+dn: cn=cn,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: cn
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+
+dn: cn=entryusn,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=co
+ nfig
+objectClass: top
+objectClass: nsIndex
+cn: entryusn
+nsSystemIndex: true
+nsIndexType: eq
+nsMatchingRule: integerOrderingMatch
+
+dn: cn=entryUUID,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=c
+ onfig
+objectClass: top
+objectClass: nsIndex
+cn: entryUUID
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=gidnumber,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=c
+ onfig
+objectClass: top
+objectClass: nsIndex
+cn: gidnumber
+nsSystemIndex: false
+nsIndexType: eq
+
+dn: cn=givenName,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=c
+ onfig
+objectClass: top
+objectClass: nsIndex
+cn: givenName
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+
+dn: cn=mail,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: mail
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+
+dn: cn=mailAlternateAddress,cn=default indexes,cn=config,cn=ldbm database,cn=p
+ lugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: mailAlternateAddress
+nsSystemIndex: false
+nsIndexType: eq
+
+dn: cn=mailHost,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=co
+ nfig
+objectClass: top
+objectClass: nsIndex
+cn: mailHost
+nsSystemIndex: false
+nsIndexType: eq
+
+dn: cn=member,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=conf
+ ig
+objectClass: top
+objectClass: nsIndex
+cn: member
+nsSystemIndex: false
+nsIndexType: eq
+
+dn: cn=memberOf,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=co
+ nfig
+objectClass: top
+objectClass: nsIndex
+cn: memberOf
+nsSystemIndex: false
+nsIndexType: eq
+
+dn: cn=memberUid,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=c
+ onfig
+objectClass: top
+objectClass: nsIndex
+cn: memberuid
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: pres
+
+dn: cn=nsCertSubjectDN,cn=default indexes,cn=config,cn=ldbm database,cn=plugin
+ s,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: nsCertSubjectDN
+nsSystemIndex: true
+nsIndexType: eq
+
+dn: cn=nsTombstoneCSN,cn=default indexes,cn=config,cn=ldbm database,cn=plugins
+ ,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: nsTombstoneCSN
+nsSystemIndex: true
+nsIndexType: eq
+
+dn: cn=nsUniqueId,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=
+ config
+objectClass: top
+objectClass: nsIndex
+cn: nsUniqueId
+nsSystemIndex: true
+nsIndexType: eq
+
+dn: cn=ntUniqueId,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=
+ config
+objectClass: top
+objectClass: nsIndex
+cn: ntUniqueId
+nsSystemIndex: false
+nsIndexType: eq
+
+dn: cn=ntUserDomainId,cn=default indexes,cn=config,cn=ldbm database,cn=plugins
+ ,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: ntUserDomainId
+nsSystemIndex: false
+nsIndexType: eq
+
+dn: cn=numsubordinates,cn=default indexes,cn=config,cn=ldbm database,cn=plugin
+ s,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: numsubordinates
+nsSystemIndex: true
+nsIndexType: pres
+
+dn: cn=objectclass,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn
+ =config
+objectClass: top
+objectClass: nsIndex
+cn: objectclass
+nsSystemIndex: true
+nsIndexType: eq
+
+dn: cn=owner,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=confi
+ g
+objectClass: top
+objectClass: nsIndex
+cn: owner
+nsSystemIndex: false
+nsIndexType: eq
+
+dn: cn=parentid,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=co
+ nfig
+objectClass: top
+objectClass: nsIndex
+cn: parentid
+nsSystemIndex: true
+nsIndexType: eq
+nsMatchingRule: integerOrderingMatch
+
+dn: cn=seeAlso,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=con
+ fig
+objectClass: top
+objectClass: nsIndex
+cn: seeAlso
+nsSystemIndex: false
+nsIndexType: eq
+
+dn: cn=sn,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: sn
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+
+dn: cn=sudoHost,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=co
+ nfig
+objectClass: top
+objectClass: nsIndex
+cn: sudoHost
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: pres
+
+dn: cn=targetuniqueid,cn=default indexes,cn=config,cn=ldbm database,cn=plugins
+ ,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: targetuniqueid
+nsSystemIndex: true
+nsIndexType: eq
+
+dn: cn=telephoneNumber,cn=default indexes,cn=config,cn=ldbm database,cn=plugin
+ s,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: telephoneNumber
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+
+dn: cn=uid,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: uid
+nsSystemIndex: false
+nsIndexType: eq
+
+dn: cn=uidnumber,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,cn=c
+ onfig
+objectClass: top
+objectClass: nsIndex
+cn: uidnumber
+nsSystemIndex: false
+nsIndexType: eq
+
+dn: cn=uniquemember,cn=default indexes,cn=config,cn=ldbm database,cn=plugins,c
+ n=config
+objectClass: top
+objectClass: nsIndex
+cn: uniquemember
+nsSystemIndex: false
+nsIndexType: eq
+
+dn: cn=3DES,cn=encrypted attribute keys,cn=ipaca,cn=ldbm database,cn=plugins,c
+ n=config
+objectClass: top
+objectClass: extensibleObject
+cn: 3DES
+nsSymmetricKey:: e5ltLkMH+CXlKJDs/9mdJ4ya1L09mdpFZmYxT9uvSxxPISm8YuzPT446YzGs4
+ EVX0ylcsnQKprU4CyOAEtC/bQyBcyjreUyauT0TpnYwzKuDVnbe3g3yFg6VlS1olWNQulMRiHk5pa
+ jjPaFvzb1HfNQxRtGh9OUZXws27+mfmebpA/cHmYKMqL6Yv5qtAFRRGOQyG8KMUPDTMO1OJhPBF30
+ gto1BteRF5JhpqZ04RAVOTLZdYAwPVkqZK51QrwvKnCYGcJiAlx9F3ZTZW7XodVfI6JmYIIpWOWjH
+ ma4MuC8sLmd3LkTx4CPXXXgIO+PGKkMEYsK3UGTFo+S9tNoQiA==
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=AES,cn=encrypted attribute keys,cn=ipaca,cn=ldbm database,cn=plugins,cn
+ =config
+objectClass: top
+objectClass: extensibleObject
+cn: AES
+nsSymmetricKey:: V3w4AC5zhfWgJVEQEI1lw9a0LWIDwyXr3LX9MYVOj/8kTTcGETJeL3BuxjW6M
+ v0nqZ55knowLm5b5JIZSrpjbQ2MUTT+VRejvrVpIpHt5zR/YrgoCFglCqSBYubvLCp79OTCELEDvP
+ Crjemhz+g4B1faq1dZ0qDfoNOhdE5NYV3yGh1eiFz9AuE25yyTR3lQK6YRJ+fTufzEfQbZ0tDm/y5
+ QpXSft90bFxRsjKcFAt9F8VBtlnzGpvBp6ZmvuD48OQobITyKHfev+sIIzN3zHjV047mRcVtGcamd
+ XZORKRuifA1gZ9QoO8b+UPua/wG5/rDwE9hBjZz75xceF47zXA==
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=aci,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: aci
+nsSystemIndex: true
+nsIndexType: pres
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=acmeAccountId,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: acmeAccountId
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=acmeAuthorizationId,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=co
+ nfig
+nsIndexType: eq
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: acmeAuthorizationId
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=acmeAuthorizationWildcard,cn=index,cn=ipaca,cn=ldbm database,cn=plugins
+ ,cn=config
+nsIndexType: pres
+nsIndexType: eq
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: acmeAuthorizationWildcard
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=acmeCertificateId,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=conf
+ ig
+nsIndexType: eq
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: acmeCertificateId
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=acmeExpires,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: acmeExpires
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=acmeIdentifier,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: acmeIdentifier
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=acmeStatus,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: acmeStatus
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=archivedBy,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: archivedBy
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=certstatus,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: certstatus
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=clientId,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: clientId
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=cn,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: cn
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=dataType,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: dataType
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=dateOfCreate,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: dateOfCreate
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=description,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: description
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=duration,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: duration
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=entryrdn,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: entryrdn
+nsSystemIndex: true
+nsIndexType: subtree
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=entryusn,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: entryusn
+nsSystemIndex: true
+nsIndexType: eq
+nsMatchingRule: integerOrderingMatch
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=entryUUID,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: entryUUID
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=extension,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: extension
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=gidnumber,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: gidnumber
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=givenName,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: givenName
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=issuedby,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: issuedby
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=issuername,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: issuername
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=mail,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: mail
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=mailAlternateAddress,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=c
+ onfig
+objectClass: top
+objectClass: nsIndex
+cn: mailAlternateAddress
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=mailHost,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: mailHost
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=member,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: member
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=memberOf,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: memberOf
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=memberuid,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: memberuid
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=metaInfo,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: metaInfo
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=notafter,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: notafter
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=notbefore,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: notbefore
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=nsCertSubjectDN,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: nsCertSubjectDN
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=nscpEntryDN,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: nscpEntryDN
+nsSystemIndex: true
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=nsds5ReplConflict,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=conf
+ ig
+objectClass: top
+objectClass: nsIndex
+cn: nsds5ReplConflict
+nsSystemIndex: true
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=nsTombstoneCSN,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: nsTombstoneCSN
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=nsuniqueid,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: nsuniqueid
+nsSystemIndex: true
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=ntUniqueId,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: ntUniqueId
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=ntUserDomainId,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: ntUserDomainId
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=numsubordinates,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: numsubordinates
+nsSystemIndex: true
+nsIndexType: pres
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=objectclass,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: objectclass
+nsSystemIndex: true
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=owner,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: owner
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=ownername,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: ownername
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=parentid,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: parentid
+nsSystemIndex: true
+nsIndexType: eq
+nsMatchingRule: integerOrderingMatch
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=publicKeyData,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: publicKeyData
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=requestid,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: requestid
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=requestowner,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: requestowner
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=requestsourceid,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: requestsourceid
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=requeststate,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: requeststate
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=requesttype,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: requesttype
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=revInfo,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: revInfo
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=revokedby,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: revokedby
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=revokedOn,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: revokedOn
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=seeAlso,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: seeAlso
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=serialno,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: serialno
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=sn,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: sn
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=status,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: status
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=subjectname,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+nsSystemIndex: false
+objectClass: top
+objectClass: nsIndex
+cn: subjectname
+creatorsName: cn=directory manager
+modifiersName: cn=directory manager
+createTimestamp: 20261105190749Z
+modifyTimestamp: 20261105190749Z
+
+dn: cn=sudoHost,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: sudoHost
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=targetuniqueid,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: targetuniqueid
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=telephoneNumber,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: telephoneNumber
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=uid,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: uid
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=uidnumber,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: uidnumber
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=uniquemember,cn=index,cn=ipaca,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: uniquemember
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190428Z
+modifyTimestamp: 20261105190428Z
+
+dn: cn=3DES,cn=encrypted attribute keys,cn=userRoot,cn=ldbm database,cn=plugin
+ s,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: 3DES
+nsSymmetricKey:: Wdr7aEuRzoY/8xn1kIHOG83VvzRjXxkFd82eblcO6/1vA0PU5ziCZ4zimkF0e
+ cMbnzpxJE/PY0JDi2STQ55+nwoIOQYCH8dC2U9lkSY2kKR+DiYlmVISY3KKwxpfj0RLG7kcjIyHOi
+ +8+j/dCL9IzTm0JFw/psRy2qzvsjhb/NV3XrdrIofB4V0yt+hxlcmVahWB58YmUlSUdt4ZPfwzuwf
+ XPlp8bmaYxkOwn+rPFQ756YE0zBzBkks91PgaiTQjOfbjHPTXbL17iMd6/u8TMbgzn1QZ4MAjWbcg
+ h/38+Nt5eoKHQJvYaHljm0PzWP1hK1GVsPA/bjPrmxK1ju6Osg==
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190307Z
+modifyTimestamp: 20261105190307Z
+
+dn: cn=AES,cn=encrypted attribute keys,cn=userRoot,cn=ldbm database,cn=plugins
+ ,cn=config
+objectClass: top
+objectClass: extensibleObject
+cn: AES
+nsSymmetricKey:: Kdx1DUuhUiNDjhi1mW4aUvOjxYTR9ZJ6f+b8D56zUYahdFG/Zrv7zjdadnylQ
+ KBxjBIcRHLCcsLpjkhHF3h3DH+iwQqKjpPnVpMW28n5MNnRaeoUmS/qrkkiUg1QGP3AGR07+Kx7YA
+ bfS9ZaEMMa23aCCcluSXuaJ1xXHMSWyYRdWW8W8B0B5Lvj3eFu6+nSZG/BrxCc5Cij/XcSjHtzP6L
+ teeKovr6shvBI3mqpVsjOGIUU0OetdA+s9LCRvRllXD9fswJ7gbgwC4agZ7GNZZl/qUKrZvb4mSXX
+ 8Q/3OSN5GaSAxKfTx0zM1gDy5z28N/cKBFVN49vz/npNVeWssg==
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190307Z
+modifyTimestamp: 20261105190307Z
+
+dn: cn=accessRuleType,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=conf
+ ig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: accessRuleType
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=aci,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: aci
+nsSystemIndex: true
+nsIndexType: pres
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=altSecurityIdentities,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,
+ cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: altSecurityIdentities
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=automountkey,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: automountkey
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=automountMapName,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=co
+ nfig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: automountMapName
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=carLicense,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: carLicense
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=cn,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: cn
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=description,cn=index,cn=userroot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsindex
+objectClass: top
+nsSystemIndex: false
+cn: description
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=displayname,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: displayname
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=entryrdn,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: entryrdn
+nsSystemIndex: true
+nsIndexType: subtree
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=entryusn,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: entryusn
+nsSystemIndex: true
+nsIndexType: eq
+nsMatchingRule: integerOrderingMatch
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=entryUUID,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: entryUUID
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=fqdn,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: fqdn
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=gidnumber,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: gidnumber
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190158Z
+nsMatchingRule: integerOrderingMatch
+
+dn: cn=givenName,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: givenName
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=hostCategory,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: hostCategory
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=idnsName,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: idnsName
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaallowedtarget,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=co
+ nfig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaallowedtarget
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaAnchorUUID,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=confi
+ g
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaAnchorUUID
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaassignedidview,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=c
+ onfig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaassignedidview
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaCASubjectDN,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=conf
+ ig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaCASubjectDN
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaCertmapData,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=conf
+ ig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaCertmapData
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaConfigString,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=con
+ fig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaConfigString
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaEnabledFlag,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=conf
+ ig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaEnabledFlag
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaExternalMember,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=c
+ onfig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaExternalMember
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaIdpAuthEndpoint,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=
+ config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaIdpAuthEndpoint
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaIdpDevAuthEndpoint,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,
+ cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaIdpDevAuthEndpoint
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaIdpScope,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaIdpScope
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaIdpTokenEndpoint,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn
+ =config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaIdpTokenEndpoint
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaKrbAuthzData,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=con
+ fig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaKrbAuthzData
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipakrbprincipalalias,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,c
+ n=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipakrbprincipalalias
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipalocation,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipalocation
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaMemberCa,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaMemberCa
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaMemberCertProfile,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,c
+ n=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaMemberCertProfile
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaNTSecurityIdentifier,cn=index,cn=userRoot,cn=ldbm database,cn=plugin
+ s,cn=config
+objectClass: top
+objectClass: nsIndex
+nsSystemIndex: false
+cn: ipaNTSecurityIdentifier
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaNTTrustPartner,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=c
+ onfig
+objectClass: top
+objectClass: nsIndex
+nsSystemIndex: false
+cn: ipaNTTrustPartner
+nsIndexType: pres
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaOriginalUid,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=conf
+ ig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaOriginalUid
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaOwner,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaOwner
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaSubGidNumber,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=con
+ fig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaSubGidNumber
+nsIndexType: eq
+nsIndexType: pres
+nsMatchingRule: integerOrderingMatch
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipaSubUidNumber,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=con
+ fig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipaSubUidNumber
+nsIndexType: eq
+nsIndexType: pres
+nsMatchingRule: integerOrderingMatch
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipasudorunas,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipasudorunas
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipasudorunasgroup,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=c
+ onfig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipasudorunasgroup
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=ipatokenradiusconfiglink,cn=index,cn=userRoot,cn=ldbm database,cn=plugi
+ ns,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipatokenradiusconfiglink
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=ipauniqueid,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipauniqueid
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=ipServicePort,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=confi
+ g
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ipServicePort
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=krbCanonicalName,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=co
+ nfig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: krbCanonicalName
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=krbPasswordExpiration,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,
+ cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: krbPasswordExpiration
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=krbPrincipalName,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=co
+ nfig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: krbPrincipalName
+nsIndexType: eq
+nsIndexType: sub
+nsMatchingRule: caseIgnoreIA5Match
+nsMatchingRule: caseExactIA5Match
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=l,cn=index,cn=userroot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsindex
+objectClass: top
+nsSystemIndex: false
+cn: l
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=macAddress,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: macAddress
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=mail,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: mail
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=mailAlternateAddress,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,c
+ n=config
+objectClass: top
+objectClass: nsIndex
+cn: mailAlternateAddress
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=mailHost,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: mailHost
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=managedby,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: managedby
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=manager,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: manager
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=member,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: member
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=memberallowcmd,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=conf
+ ig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: memberallowcmd
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=memberdenycmd,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=confi
+ g
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: memberdenycmd
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=memberHost,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: memberHost
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=memberManager,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=confi
+ g
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: memberManager
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=memberOf,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: memberOf
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=memberPrincipal,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=con
+ fig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: memberPrincipal
+nsIndexType: eq
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=memberservice,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=confi
+ g
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: memberservice
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=memberuid,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: memberuid
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=memberUser,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: memberUser
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=nsCertSubjectDN,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=con
+ fig
+objectClass: top
+objectClass: nsIndex
+cn: nsCertSubjectDN
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=nscpEntryDN,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: nscpEntryDN
+nsSystemIndex: true
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=nsds5ReplConflict,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=c
+ onfig
+objectClass: top
+objectClass: nsIndex
+cn: nsds5ReplConflict
+nsSystemIndex: true
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=nsHardwarePlatform,cn=index,cn=userroot,cn=ldbm database,cn=plugins,cn=
+ config
+objectClass: nsindex
+objectClass: top
+nsSystemIndex: false
+cn: nsHardwarePlatform
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=nsHostLocation,cn=index,cn=userroot,cn=ldbm database,cn=plugins,cn=conf
+ ig
+objectClass: nsindex
+objectClass: top
+nsSystemIndex: false
+cn: nsHostLocation
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=nsOsVersion,cn=index,cn=userroot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsindex
+objectClass: top
+nsSystemIndex: false
+cn: nsOsVersion
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=nsTombstoneCSN,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=conf
+ ig
+objectClass: top
+objectClass: nsIndex
+cn: nsTombstoneCSN
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=nsuniqueid,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: nsuniqueid
+nsSystemIndex: true
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=ntUniqueId,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: ntUniqueId
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=ntUserDomainId,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=conf
+ ig
+objectClass: top
+objectClass: nsIndex
+cn: ntUserDomainId
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=numsubordinates,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=con
+ fig
+objectClass: top
+objectClass: nsIndex
+cn: numsubordinates
+nsSystemIndex: true
+nsIndexType: pres
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=objectclass,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: objectclass
+nsSystemIndex: true
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=ou,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: ou
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=owner,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: owner
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=parentid,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: parentid
+nsSystemIndex: true
+nsIndexType: eq
+nsMatchingRule: integerOrderingMatch
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=secretary,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: secretary
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=seeAlso,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190159Z
+cn: seealso
+
+dn: cn=serverhostname,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=conf
+ ig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: serverhostname
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=sn,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: sn
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=sourcehost,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: sourcehost
+nsIndexType: eq
+nsIndexType: pres
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=sudoHost,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: sudoHost
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=sudoorder,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: sudoorder
+nsIndexType: eq
+nsIndexType: pres
+nsMatchingRule: integerOrderingMatch
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190158Z
+modifyTimestamp: 20261105190158Z
+
+dn: cn=targetuniqueid,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=conf
+ ig
+objectClass: top
+objectClass: nsIndex
+cn: targetuniqueid
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=telephoneNumber,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=con
+ fig
+objectClass: top
+objectClass: nsIndex
+cn: telephoneNumber
+nsSystemIndex: false
+nsIndexType: pres
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=ldbm database,cn=plugins,cn=config
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190148Z
+
+dn: cn=title,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: title
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=uid,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: uid
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=uidnumber,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: uidnumber
+nsSystemIndex: false
+nsIndexType: eq
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190159Z
+nsMatchingRule: integerOrderingMatch
+
+dn: cn=uniquemember,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=config
+objectClass: top
+objectClass: nsIndex
+cn: uniquemember
+nsSystemIndex: false
+nsIndexType: eq
+nsIndexType: sub
+creatorsName: cn=ldbm database,cn=plugins,cn=config
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190148Z
+modifyTimestamp: 20261105190159Z
+
+dn: cn=userCertificate,cn=index,cn=userRoot,cn=ldbm database,cn=plugins,cn=con
+ fig
+objectClass: nsIndex
+objectClass: top
+nsSystemIndex: false
+cn: userCertificate
+nsIndexType: eq
+nsIndexType: pres
+creatorsName: cn=Directory Manager
+modifiersName: cn=Directory Manager
+createTimestamp: 20261105190159Z
+modifyTimestamp: 20261105190159Z
+

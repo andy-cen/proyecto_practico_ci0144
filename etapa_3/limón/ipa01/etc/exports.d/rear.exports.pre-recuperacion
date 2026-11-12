@@ -1,0 +1,5 @@
+/export/rear 10.4.1.20(ro,fsid=0,sync,no_subtree_check,sec=sys,root_squash) 10.4.17.10(ro,fsid=0,sync,no_subtree_check,sec=sys,root_squash)
+
+/export/rear/dns01.sjo 10.4.1.20(rw,sync,no_subtree_check,sec=sys,all_squash,anonuid=65001,anongid=65001,mountpoint)
+
+/export/rear/dhcp01.lim 10.4.17.10(rw,sync,no_subtree_check,sec=sys,all_squash,anonuid=65002,anongid=65002,mountpoint)

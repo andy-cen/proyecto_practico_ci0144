@@ -1,0 +1,869 @@
+Servidor: ipa01.lim.ipa.g04.ci0144.cr
+Fecha: 2026-11-11T23:29:15-05:00
+=== SERVICIOS FREEIPA ===
+ipa: INFO: The ipactl command was successful
+Directory Service: RUNNING
+krb5kdc Service: RUNNING
+kadmin Service: RUNNING
+named Service: RUNNING
+httpd Service: RUNNING
+ipa-custodia Service: RUNNING
+pki-tomcatd Service: RUNNING
+ipa-otpd Service: RUNNING
+ipa-dnskeysyncd Service: RUNNING
+=== CERTIFICADO CA ===
+notBefore=Nov  3 01:33:07 2026 GMT
+notAfter=Nov  3 00:33:07 2046 GMT
+subject=O=IPA.G04.CI0144.CR, CN=Certificate Authority
+=== CERTMONGER ===
+Number of certificates and requests being tracked: 9.
+Request ID '20261105190240':
+	status: MONITORING
+	stuck: no
+	key pair storage: type=NSSDB,location='/etc/dirsrv/slapd-IPA-G04-CI0144-CR',nickname='Server-Cert',token='NSS Certificate DB',pinfile='/etc/dirsrv/slapd-IPA-G04-CI0144-CR/pwdfile.txt'
+	certificate: type=NSSDB,location='/etc/dirsrv/slapd-IPA-G04-CI0144-CR',nickname='Server-Cert',token='NSS Certificate DB'
+	CA: IPA
+	issuer: CN=Certificate Authority,O=IPA.G04.CI0144.CR
+	subject: CN=ipa01.lim.ipa.g04.ci0144.cr,O=IPA.G04.CI0144.CR
+	issued: 2026-11-05 14:02:45 EST
+	expires: 2028-11-05 14:02:45 EST
+	dns: ipa01.lim.ipa.g04.ci0144.cr
+	principal name: ldap/ipa01.lim.ipa.g04.ci0144.cr@IPA.G04.CI0144.CR
+	key usage: digitalSignature,nonRepudiation,keyEncipherment,dataEncipherment
+	eku: id-kp-serverAuth,id-kp-clientAuth
+	profile: caIPAserviceCert
+	pre-save command: 
+	post-save command: /usr/libexec/ipa/certmonger/restart_dirsrv IPA-G04-CI0144-CR
+	track: yes
+	auto-renew: yes
+Request ID '20261105190311':
+	status: MONITORING
+	stuck: no
+	key pair storage: type=FILE,location='/var/lib/ipa/private/httpd.key',pinfile='/var/lib/ipa/passwds/ipa01.lim.ipa.g04.ci0144.cr-443-RSA'
+	certificate: type=FILE,location='/var/lib/ipa/certs/httpd.crt'
+	CA: IPA
+	issuer: CN=Certificate Authority,O=IPA.G04.CI0144.CR
+	subject: CN=ipa01.lim.ipa.g04.ci0144.cr,O=IPA.G04.CI0144.CR
+	issued: 2026-11-05 14:03:13 EST
+	expires: 2028-11-05 14:03:13 EST
+	dns: ipa01.lim.ipa.g04.ci0144.cr,ipa-ca.ipa.g04.ci0144.cr
+	principal name: HTTP/ipa01.lim.ipa.g04.ci0144.cr@IPA.G04.CI0144.CR
+	key usage: digitalSignature,nonRepudiation,keyEncipherment,dataEncipherment
+	eku: id-kp-serverAuth,id-kp-clientAuth
+	profile: caIPAserviceCert
+	pre-save command: 
+	post-save command: /usr/libexec/ipa/certmonger/restart_httpd
+	track: yes
+	auto-renew: yes
+Request ID '20261105191114':
+	status: MONITORING
+	stuck: no
+	key pair storage: type=FILE,location='/var/lib/ipa/ra-agent.key'
+	certificate: type=FILE,location='/var/lib/ipa/ra-agent.pem'
+	CA: dogtag-ipa-ca-renew-agent
+	issuer: CN=Certificate Authority,O=IPA.G04.CI0144.CR
+	subject: CN=IPA RA,O=IPA.G04.CI0144.CR
+	issued: 2026-11-02 20:38:39 EST
+	expires: 2028-10-22 20:38:39 EDT
+	key usage: digitalSignature,keyEncipherment,dataEncipherment
+	eku: id-kp-clientAuth
+	profile: caSubsystemCert
+	pre-save command: /usr/libexec/ipa/certmonger/renew_ra_cert_pre
+	post-save command: /usr/libexec/ipa/certmonger/renew_ra_cert
+	track: yes
+	auto-renew: yes
+Request ID '20261105191115':
+	status: MONITORING
+	stuck: no
+	key pair storage: type=NSSDB,location='/etc/pki/pki-tomcat/alias',nickname='auditSigningCert cert-pki-ca',token='NSS Certificate DB',pin set
+	certificate: type=NSSDB,location='/etc/pki/pki-tomcat/alias',nickname='auditSigningCert cert-pki-ca',token='NSS Certificate DB'
+	CA: dogtag-ipa-ca-renew-agent
+	issuer: CN=Certificate Authority,O=IPA.G04.CI0144.CR
+	subject: CN=CA Audit,O=IPA.G04.CI0144.CR
+	issued: 2026-11-02 20:34:48 EST
+	expires: 2028-10-22 20:34:48 EDT
+	key usage: digitalSignature,nonRepudiation
+	profile: caSignedLogCert
+	pre-save command: /usr/libexec/ipa/certmonger/stop_pkicad
+	post-save command: /usr/libexec/ipa/certmonger/renew_ca_cert "auditSigningCert cert-pki-ca"
+	track: yes
+	auto-renew: yes
+Request ID '20261105191122':
+	status: MONITORING
+	stuck: no
+	key pair storage: type=NSSDB,location='/etc/pki/pki-tomcat/alias',nickname='ocspSigningCert cert-pki-ca',token='NSS Certificate DB',pin set
+	certificate: type=NSSDB,location='/etc/pki/pki-tomcat/alias',nickname='ocspSigningCert cert-pki-ca',token='NSS Certificate DB'
+	CA: dogtag-ipa-ca-renew-agent
+	issuer: CN=Certificate Authority,O=IPA.G04.CI0144.CR
+	subject: CN=OCSP Subsystem,O=IPA.G04.CI0144.CR
+	issued: 2026-11-02 20:33:33 EST
+	expires: 2028-10-22 20:33:33 EDT
+	eku: id-kp-OCSPSigning
+	profile: caOCSPCert
+	pre-save command: /usr/libexec/ipa/certmonger/stop_pkicad
+	post-save command: /usr/libexec/ipa/certmonger/renew_ca_cert "ocspSigningCert cert-pki-ca"
+	track: yes
+	auto-renew: yes
+Request ID '20261105191123':
+	status: MONITORING
+	stuck: no
+	key pair storage: type=NSSDB,location='/etc/pki/pki-tomcat/alias',nickname='subsystemCert cert-pki-ca',token='NSS Certificate DB',pin set
+	certificate: type=NSSDB,location='/etc/pki/pki-tomcat/alias',nickname='subsystemCert cert-pki-ca',token='NSS Certificate DB'
+	CA: dogtag-ipa-ca-renew-agent
+	issuer: CN=Certificate Authority,O=IPA.G04.CI0144.CR
+	subject: CN=CA Subsystem,O=IPA.G04.CI0144.CR
+	issued: 2026-11-02 20:34:23 EST
+	expires: 2028-10-22 20:34:23 EDT
+	key usage: digitalSignature,nonRepudiation,keyEncipherment,dataEncipherment
+	eku: id-kp-clientAuth
+	profile: caSubsystemCert
+	pre-save command: /usr/libexec/ipa/certmonger/stop_pkicad
+	post-save command: /usr/libexec/ipa/certmonger/renew_ca_cert "subsystemCert cert-pki-ca"
+	track: yes
+	auto-renew: yes
+Request ID '20261105191127':
+	status: MONITORING
+	stuck: no
+	key pair storage: type=NSSDB,location='/etc/pki/pki-tomcat/alias',nickname='caSigningCert cert-pki-ca',token='NSS Certificate DB',pin set
+	certificate: type=NSSDB,location='/etc/pki/pki-tomcat/alias',nickname='caSigningCert cert-pki-ca',token='NSS Certificate DB'
+	CA: dogtag-ipa-ca-renew-agent
+	issuer: CN=Certificate Authority,O=IPA.G04.CI0144.CR
+	subject: CN=Certificate Authority,O=IPA.G04.CI0144.CR
+	issued: 2026-11-02 20:33:07 EST
+	expires: 2046-11-02 20:33:07 EDT
+	key usage: digitalSignature,nonRepudiation,keyCertSign,cRLSign
+	profile: caCACert
+	pre-save command: /usr/libexec/ipa/certmonger/stop_pkicad
+	post-save command: /usr/libexec/ipa/certmonger/renew_ca_cert "caSigningCert cert-pki-ca"
+	track: yes
+	auto-renew: yes
+Request ID '20261105191129':
+	status: MONITORING
+	stuck: no
+	key pair storage: type=NSSDB,location='/etc/pki/pki-tomcat/alias',nickname='Server-Cert cert-pki-ca',token='NSS Certificate DB',pin set
+	certificate: type=NSSDB,location='/etc/pki/pki-tomcat/alias',nickname='Server-Cert cert-pki-ca',token='NSS Certificate DB'
+	CA: dogtag-ipa-ca-renew-agent
+	issuer: CN=Certificate Authority,O=IPA.G04.CI0144.CR
+	subject: CN=ipa01.lim.ipa.g04.ci0144.cr,O=IPA.G04.CI0144.CR
+	issued: 2026-11-05 14:09:23 EST
+	expires: 2028-10-25 14:09:23 EDT
+	dns: ipa01.lim.ipa.g04.ci0144.cr
+	key usage: digitalSignature,keyEncipherment,dataEncipherment
+	eku: id-kp-serverAuth,id-kp-clientAuth
+	profile: caServerCert
+	pre-save command: /usr/libexec/ipa/certmonger/stop_pkicad
+	post-save command: /usr/libexec/ipa/certmonger/renew_ca_cert "Server-Cert cert-pki-ca"
+	track: yes
+	auto-renew: yes
+Request ID '20261105191238':
+	status: MONITORING
+	stuck: no
+	key pair storage: type=FILE,location='/var/kerberos/krb5kdc/kdc.key',perms=0600
+	certificate: type=FILE,location='/var/kerberos/krb5kdc/kdc.crt',perms=0644
+	CA: IPA
+	issuer: CN=Certificate Authority,O=IPA.G04.CI0144.CR
+	subject: CN=ipa01.lim.ipa.g04.ci0144.cr,O=IPA.G04.CI0144.CR
+	issued: 2026-11-05 14:12:46 EST
+	expires: 2028-11-05 14:12:46 EST
+	dns: ipa01.lim.ipa.g04.ci0144.cr
+	principal name: krbtgt/IPA.G04.CI0144.CR@IPA.G04.CI0144.CR
+	key usage: digitalSignature,nonRepudiation,keyEncipherment,dataEncipherment
+	eku: id-kp-serverAuth,id-pkinit-KPKdc
+	profile: KDCs_PKINIT_Certs
+	pre-save command: 
+	post-save command: /usr/libexec/ipa/certmonger/renew_kdc_cert
+	track: yes
+	auto-renew: yes
+=== TEMPORIZADORES ===
+NEXT                        LEFT       LAST                        PASSED       UNIT                         ACTIVATES
+Wed 2026-11-11 23:30:00 EST 26s left   Wed 2026-11-11 23:25:04 EST 4min 28s ago ipa-backup-ingest.timer      ipa-backup-ingest.service
+=== USUARIOS ===
+
+=== ipa user-find --sizelimit=0 ===
+----------------
+16 users matched
+----------------
+  User login: admin
+  Last name: Administrator
+  Home directory: /home/admin
+  Login shell: /bin/bash
+  Principal name: admin@IPA.G04.CI0144.CR
+  Principal alias: admin@IPA.G04.CI0144.CR, root@IPA.G04.CI0144.CR
+  UID: 934800000
+  GID: 934800000
+  Account disabled: False
+
+  User login: admin01
+  First name: Admin
+  Last name: TI01
+  Home directory: /home/admin01
+  Login shell: /bin/bash
+  Principal name: admin01@IPA.G04.CI0144.CR
+  Principal alias: admin01@IPA.G04.CI0144.CR
+  Email address: admin01@ipa.g04.ci0144.cr
+  UID: 934800008
+  GID: 934800008
+  Account disabled: False
+
+  User login: admin02
+  First name: Admin
+  Last name: TI02
+  Home directory: /home/admin02
+  Login shell: /bin/bash
+  Principal name: admin02@IPA.G04.CI0144.CR
+  Principal alias: admin02@IPA.G04.CI0144.CR
+  Email address: admin02@ipa.g04.ci0144.cr
+  UID: 934800009
+  GID: 934800009
+  Account disabled: False
+
+  User login: admin03
+  First name: Admin
+  Last name: TI03
+  Home directory: /home/admin03
+  Login shell: /bin/bash
+  Principal name: admin03@IPA.G04.CI0144.CR
+  Principal alias: admin03@IPA.G04.CI0144.CR
+  Email address: admin03@ipa.g04.ci0144.cr
+  UID: 934800010
+  GID: 934800010
+  Account disabled: False
+
+  User login: redes01
+  First name: Redes
+  Last name: Operador01
+  Home directory: /home/redes01
+  Login shell: /bin/bash
+  Principal name: redes01@IPA.G04.CI0144.CR
+  Principal alias: redes01@IPA.G04.CI0144.CR
+  Email address: redes01@ipa.g04.ci0144.cr
+  UID: 934800011
+  GID: 934800011
+  Account disabled: False
+
+  User login: redes02
+  First name: Redes
+  Last name: Operador02
+  Home directory: /home/redes02
+  Login shell: /bin/bash
+  Principal name: redes02@IPA.G04.CI0144.CR
+  Principal alias: redes02@IPA.G04.CI0144.CR
+  Email address: redes02@ipa.g04.ci0144.cr
+  UID: 934800012
+  GID: 934800012
+  Account disabled: False
+
+  User login: redes03
+  First name: Redes
+  Last name: Operador03
+  Home directory: /home/redes03
+  Login shell: /bin/bash
+  Principal name: redes03@IPA.G04.CI0144.CR
+  Principal alias: redes03@IPA.G04.CI0144.CR
+  Email address: redes03@ipa.g04.ci0144.cr
+  UID: 934800013
+  GID: 934800013
+  Account disabled: False
+
+  User login: sistemas01
+  First name: Sistemas
+  Last name: Operador01
+  Home directory: /home/sistemas01
+  Login shell: /bin/bash
+  Principal name: sistemas01@IPA.G04.CI0144.CR
+  Principal alias: sistemas01@IPA.G04.CI0144.CR
+  Email address: sistemas01@ipa.g04.ci0144.cr
+  UID: 934800014
+  GID: 934800014
+  Account disabled: False
+
+  User login: sistemas02
+  First name: Sistemas
+  Last name: Operador02
+  Home directory: /home/sistemas02
+  Login shell: /bin/bash
+  Principal name: sistemas02@IPA.G04.CI0144.CR
+  Principal alias: sistemas02@IPA.G04.CI0144.CR
+  Email address: sistemas02@ipa.g04.ci0144.cr
+  UID: 934800015
+  GID: 934800015
+  Account disabled: False
+
+  User login: sistemas03
+  First name: Sistemas
+  Last name: Operador03
+  Home directory: /home/sistemas03
+  Login shell: /bin/bash
+  Principal name: sistemas03@IPA.G04.CI0144.CR
+  Principal alias: sistemas03@IPA.G04.CI0144.CR
+  Email address: sistemas03@ipa.g04.ci0144.cr
+  UID: 934800016
+  GID: 934800016
+  Account disabled: False
+
+  User login: soporte01
+  First name: Soporte
+  Last name: Tecnico01
+  Home directory: /home/soporte01
+  Login shell: /bin/bash
+  Principal name: soporte01@IPA.G04.CI0144.CR
+  Principal alias: soporte01@IPA.G04.CI0144.CR
+  Email address: soporte01@ipa.g04.ci0144.cr
+  UID: 934800017
+  GID: 934800017
+  Account disabled: False
+
+  User login: soporte02
+  First name: Soporte
+  Last name: Tecnico02
+  Home directory: /home/soporte02
+  Login shell: /bin/bash
+  Principal name: soporte02@IPA.G04.CI0144.CR
+  Principal alias: soporte02@IPA.G04.CI0144.CR
+  Email address: soporte02@ipa.g04.ci0144.cr
+  UID: 934800018
+  GID: 934800018
+  Account disabled: False
+
+  User login: soporte03
+  First name: Soporte
+  Last name: Tecnico03
+  Home directory: /home/soporte03
+  Login shell: /bin/bash
+  Principal name: soporte03@IPA.G04.CI0144.CR
+  Principal alias: soporte03@IPA.G04.CI0144.CR
+  Email address: soporte03@ipa.g04.ci0144.cr
+  UID: 934800019
+  GID: 934800019
+  Account disabled: False
+
+  User login: usuario01
+  First name: Usuario
+  Last name: Final01
+  Home directory: /home/usuario01
+  Login shell: /bin/bash
+  Principal name: usuario01@IPA.G04.CI0144.CR
+  Principal alias: usuario01@IPA.G04.CI0144.CR
+  Email address: usuario01@ipa.g04.ci0144.cr
+  UID: 934800020
+  GID: 934800020
+  Account disabled: False
+
+  User login: usuario02
+  First name: Usuario
+  Last name: Final02
+  Home directory: /home/usuario02
+  Login shell: /bin/bash
+  Principal name: usuario02@IPA.G04.CI0144.CR
+  Principal alias: usuario02@IPA.G04.CI0144.CR
+  Email address: usuario02@ipa.g04.ci0144.cr
+  UID: 934800021
+  GID: 934800021
+  Account disabled: False
+
+  User login: usuario03
+  First name: Usuario
+  Last name: Final03
+  Home directory: /home/usuario03
+  Login shell: /bin/bash
+  Principal name: usuario03@IPA.G04.CI0144.CR
+  Principal alias: usuario03@IPA.G04.CI0144.CR
+  Email address: usuario03@ipa.g04.ci0144.cr
+  UID: 934800022
+  GID: 934800022
+  Account disabled: False
+-----------------------------
+Number of entries returned 16
+-----------------------------
+=== GRUPOS ===
+
+=== ipa group-find --all ===
+----------------
+9 groups matched
+----------------
+  dn: cn=admins,cn=groups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Group name: admins
+  Description: Account administrators group
+  GID: 934800000
+  Member users: admin
+  ipantsecurityidentifier: S-1-5-21-2698652747-3466139653-3191246269-512
+  ipauniqueid: 0f015d88-d726-11f1-9c00-000c29aa968d
+  objectclass: top, groupofnames, posixgroup, ipausergroup, ipaobject, nestedGroup, ipaNTGroupAttrs
+
+  dn: cn=editors,cn=groups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Group name: editors
+  Description: Limited admins who can edit other users
+  GID: 934800002
+  ipantsecurityidentifier: S-1-5-21-2698652747-3466139653-3191246269-1002
+  ipauniqueid: 0f104910-d726-11f1-810c-000c29aa968d
+  objectclass: top, groupofnames, posixgroup, ipausergroup, ipaobject, nestedGroup, ipantgroupattrs
+
+  dn: cn=grp-admin-ti,cn=groups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Group name: grp-admin-ti
+  Description: Administracion de TI
+  GID: 934800003
+  Member users: admin01, admin02, admin03
+  Member of HBAC rule: hbac-admin-ti-ssh, hbac-admin-ti-otras-zonas
+  ipantsecurityidentifier: S-1-5-21-2698652747-3466139653-3191246269-1003
+  ipauniqueid: 3a7dd6e4-d72b-11f1-902f-000c29aa968d
+  objectclass: top, groupofnames, nestedgroup, ipausergroup, ipaobject, posixgroup, ipantgroupattrs
+
+  dn: cn=grp-redes,cn=groups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Group name: grp-redes
+  Description: Redes e Infraestructura
+  GID: 934800004
+  Member users: redes01, redes02, redes03
+  Member of Sudo rule: sudo-redes
+  Member of HBAC rule: hbac-redes-sudo, hbac-redes-ssh
+  ipantsecurityidentifier: S-1-5-21-2698652747-3466139653-3191246269-1004
+  ipauniqueid: 3c050ac8-d72b-11f1-b525-000c29aa968d
+  objectclass: top, groupofnames, nestedgroup, ipausergroup, ipaobject, posixgroup, ipantgroupattrs
+
+  dn: cn=grp-servidores,cn=groups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Group name: grp-servidores
+  Description: Sistemas y Servidores
+  GID: 934800005
+  Member users: sistemas01, sistemas02, sistemas03
+  Member of Sudo rule: sudo-sistemas
+  Member of HBAC rule: hbac-sistemas-ssh, hbac-sistemas-login, hbac-monitoreo-ssh, hbac-sistemas-sudo
+  ipantsecurityidentifier: S-1-5-21-2698652747-3466139653-3191246269-1005
+  ipauniqueid: 3d5a00c2-d72b-11f1-b7e1-000c29aa968d
+  objectclass: top, groupofnames, nestedgroup, ipausergroup, ipaobject, posixgroup, ipantgroupattrs
+
+  dn: cn=grp-soporte,cn=groups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Group name: grp-soporte
+  Description: Soporte Tecnico
+  GID: 934800006
+  Member users: soporte01, soporte02, soporte03
+  ipantsecurityidentifier: S-1-5-21-2698652747-3466139653-3191246269-1006
+  ipauniqueid: 3ebc8106-d72b-11f1-b525-000c29aa968d
+  objectclass: top, groupofnames, nestedgroup, ipausergroup, ipaobject, posixgroup, ipantgroupattrs
+
+  dn: cn=grp-usuarios,cn=groups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Group name: grp-usuarios
+  Description: Usuarios Finales
+  GID: 934800007
+  Member users: usuario01, usuario02, usuario03
+  ipantsecurityidentifier: S-1-5-21-2698652747-3466139653-3191246269-1007
+  ipauniqueid: 402f2188-d72b-11f1-b7e1-000c29aa968d
+  objectclass: top, groupofnames, nestedgroup, ipausergroup, ipaobject, posixgroup, ipantgroupattrs
+
+  dn: cn=ipausers,cn=groups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Group name: ipausers
+  Description: Default group for all users
+  Member users: admin01, admin02, admin03, redes01, redes02, redes03, sistemas01, sistemas02, sistemas03, soporte01, soporte02, soporte03, usuario01, usuario02, usuario03
+  ipauniqueid: 0f0ed0bc-d726-11f1-bade-000c29aa968d
+  objectclass: top, groupofnames, nestedgroup, ipausergroup, ipaobject
+
+  dn: cn=trust admins,cn=groups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Group name: trust admins
+  Description: Trusts administrators group
+  Member users: admin
+  ipauniqueid: cf1c8bbe-d727-11f1-8ef5-000c29aa968d
+  objectclass: top, groupofnames, ipausergroup, nestedgroup, ipaobject
+----------------------------
+Number of entries returned 9
+----------------------------
+=== HOST GROUPS ===
+
+=== ipa hostgroup-find --all ===
+--------------------
+7 hostgroups matched
+--------------------
+  dn: cn=hg-almacenamiento,cn=hostgroups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Host-group: hg-almacenamiento
+  Description: Servidores de almacenamiento y servicios NFS de todas las sedes
+  Member hosts: archivos01.sjo.int.g04.ci0144.cr
+  Member of HBAC rule: hbac-admin-ti-otras-zonas, hbac-sistemas-ssh
+  ipauniqueid: c0a22282-da52-11f1-bfa4-000c29aa968d
+  mepmanagedentry: cn=hg-almacenamiento,cn=ng,cn=alt,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  objectclass: ipaobject, ipahostgroup, nestedGroup, groupOfNames, top, mepOriginEntry
+
+  dn: cn=hg-aplicaciones,cn=hostgroups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Host-group: hg-aplicaciones
+  Description: Servidores de aplicaciones y servicios web de todas las sedes
+  Member of HBAC rule: hbac-admin-ti-otras-zonas, hbac-sistemas-ssh
+  ipauniqueid: 48bb1626-d72c-11f1-aac8-000c29aa968d
+  mepmanagedentry: cn=hg-aplicaciones,cn=ng,cn=alt,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  objectclass: ipaobject, ipahostgroup, nestedGroup, groupOfNames, top, mepOriginEntry
+
+  dn: cn=hg-datos,cn=hostgroups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Host-group: hg-datos
+  Description: Servidores de bases de datos de todas las sedes
+  Member of HBAC rule: hbac-admin-ti-otras-zonas, hbac-sistemas-ssh
+  ipauniqueid: 4a543850-d72c-11f1-ac46-000c29aa968d
+  mepmanagedentry: cn=hg-datos,cn=ng,cn=alt,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  objectclass: ipaobject, ipahostgroup, nestedGroup, groupOfNames, top, mepOriginEntry
+
+  dn: cn=hg-gestion,cn=hostgroups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Host-group: hg-gestion
+  Description: Servidores de gestion y monitoreo de todas las sedes
+  Member hosts: monitoreo01.sjo.int.g04.ci0144.cr
+  Member of Sudo rule: sudo-sistemas
+  Member of HBAC rule: hbac-sistemas-login, hbac-sistemas-sudo, hbac-admin-ti-ssh, hbac-monitoreo-ssh
+  ipauniqueid: 446a5514-d72c-11f1-8c25-000c29aa968d
+  mepmanagedentry: cn=hg-gestion,cn=ng,cn=alt,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  objectclass: ipaobject, ipahostgroup, nestedGroup, groupOfNames, top, mepOriginEntry
+
+  dn: cn=hg-identidad,cn=hostgroups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Host-group: hg-identidad
+  Description: Servidores de identidad y autenticacion de todas las sedes
+  Member hosts: ipa01.sjo.ipa.g04.ci0144.cr, ipa01.lim.ipa.g04.ci0144.cr
+  Member of HBAC rule: hbac-admin-ti-ssh
+  ipauniqueid: 47255a24-d72c-11f1-b525-000c29aa968d
+  mepmanagedentry: cn=hg-identidad,cn=ng,cn=alt,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  objectclass: ipaobject, ipahostgroup, nestedGroup, groupOfNames, top, mepOriginEntry
+
+  dn: cn=hg-infraestructura,cn=hostgroups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Host-group: hg-infraestructura
+  Description: Servidores de infraestructura y servicios de red de todas las sedes
+  Member hosts: dns01.sjo.int.g04.ci0144.cr, resolver01.sjo.int.g04.ci0144.cr, dhcp01.sjo.int.g04.ci0144.cr, firewall01.sjo.int.g04.ci0144.cr, firewall01.lim.int.g04.ci0144.cr, dhcp01.lim.int.g04.ci0144.cr, dns01.lim.int.g04.ci0144.cr
+  Member of Sudo rule: sudo-redes
+  Member of HBAC rule: hbac-redes-sudo, hbac-admin-ti-otras-zonas, hbac-redes-ssh
+  ipauniqueid: 45cfc588-d72c-11f1-a071-000c29aa968d
+  mepmanagedentry: cn=hg-infraestructura,cn=ng,cn=alt,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  objectclass: ipaobject, ipahostgroup, nestedGroup, groupOfNames, top, mepOriginEntry
+
+  dn: cn=ipaservers,cn=hostgroups,cn=accounts,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Host-group: ipaservers
+  Description: IPA server hosts
+  Member hosts: ipa01.sjo.ipa.g04.ci0144.cr, ipa01.lim.ipa.g04.ci0144.cr
+  ipauniqueid: 0f11800a-d726-11f1-bf57-000c29aa968d
+  objectclass: top, groupOfNames, nestedGroup, ipaobject, ipahostgroup
+----------------------------
+Number of entries returned 7
+----------------------------
+=== REGLAS HBAC ===
+
+=== ipa hbacrule-find --all ===
+---------------------
+10 HBAC rules matched
+---------------------
+  dn: ipaUniqueID=10a5b29c-d726-11f1-810c-000c29aa968d,cn=hbac,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Rule name: allow_all
+  User category: all
+  Host category: all
+  Service category: all
+  Description: Allow all users to access any host from any host
+  Enabled: False
+  accessruletype: allow
+  ipauniqueid: 10a5b29c-d726-11f1-810c-000c29aa968d
+  objectclass: ipaassociation, ipahbacrule
+
+  dn: ipaUniqueID=10d5d094-d726-11f1-9a8f-000c29aa968d,cn=hbac,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Rule name: allow_systemd-user
+  User category: all
+  Host category: all
+  Description: Allow pam_systemd to run user@.service to create a system user session
+  Enabled: True
+  HBAC Services: systemd-user
+  accessruletype: allow
+  ipauniqueid: 10d5d094-d726-11f1-9a8f-000c29aa968d
+  objectclass: ipaassociation, ipahbacrule
+
+  dn: ipaUniqueID=fd137770-d8b8-11f1-948f-000c29aa968d,cn=hbac,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Rule name: hbac-admin-ti-otras-zonas
+  Description: Permitir SSH a administradores TI en infraestructura, aplicaciones, datos y almacenamiento
+  Enabled: True
+  User Groups: grp-admin-ti
+  Host Groups: hg-infraestructura, hg-aplicaciones, hg-datos, hg-almacenamiento
+  HBAC Services: sshd
+  accessruletype: allow
+  ipauniqueid: fd137770-d8b8-11f1-948f-000c29aa968d
+  objectclass: ipaassociation, ipahbacrule
+
+  dn: ipaUniqueID=6c3821cc-d743-11f1-902f-000c29aa968d,cn=hbac,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Rule name: hbac-admin-ti-ssh
+  Description: Permitir SSH al grupo de administradores TI
+  Enabled: True
+  User Groups: grp-admin-ti
+  Host Groups: hg-gestion, hg-identidad
+  HBAC Services: sshd
+  accessruletype: allow
+  ipauniqueid: 6c3821cc-d743-11f1-902f-000c29aa968d
+  objectclass: ipaassociation, ipahbacrule
+
+  dn: ipaUniqueID=04a11036-d744-11f1-902f-000c29aa968d,cn=hbac,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Rule name: hbac-monitoreo-ssh
+  Description: Permitir SSH al equipo de sistemas en servidores de gestion y monitoreo
+  Enabled: False
+  User Groups: grp-servidores
+  Host Groups: hg-gestion
+  HBAC Services: sshd
+  accessruletype: allow
+  ipauniqueid: 04a11036-d744-11f1-902f-000c29aa968d
+  objectclass: ipaassociation, ipahbacrule
+
+  dn: ipaUniqueID=bf069fbe-d743-11f1-ac46-000c29aa968d,cn=hbac,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Rule name: hbac-redes-ssh
+  Description: Permitir SSH al equipo de redes en servidores de infraestructura
+  Enabled: True
+  User Groups: grp-redes
+  Host Groups: hg-infraestructura
+  HBAC Services: sshd
+  accessruletype: allow
+  ipauniqueid: bf069fbe-d743-11f1-ac46-000c29aa968d
+  objectclass: ipaassociation, ipahbacrule
+
+  dn: ipaUniqueID=8a5dead2-d8c0-11f1-aac8-000c29aa968d,cn=hbac,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Rule name: hbac-redes-sudo
+  Description: Permitir sudo limitado al grupo de redes en infraestructura
+  Enabled: True
+  User Groups: grp-redes
+  Host Groups: hg-infraestructura
+  HBAC Services: sudo
+  accessruletype: allow
+  ipauniqueid: 8a5dead2-d8c0-11f1-aac8-000c29aa968d
+  objectclass: ipaassociation, ipahbacrule
+
+  dn: ipaUniqueID=625fd962-d8c2-11f1-ac46-000c29aa968d,cn=hbac,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Rule name: hbac-sistemas-login
+  Description: Permitir inicio de sesion local al grupo de sistemas en gestion
+  Enabled: True
+  User Groups: grp-servidores
+  Host Groups: hg-gestion
+  HBAC Services: login
+  accessruletype: allow
+  ipauniqueid: 625fd962-d8c2-11f1-ac46-000c29aa968d
+  objectclass: ipaassociation, ipahbacrule
+
+  dn: ipaUniqueID=db426dfc-d743-11f1-9458-000c29aa968d,cn=hbac,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Rule name: hbac-sistemas-ssh
+  Description: Permitir SSH al equipo de sistemas en servidores de aplicaciones, datos y almacenamiento
+  Enabled: True
+  User Groups: grp-servidores
+  Host Groups: hg-aplicaciones, hg-datos, hg-almacenamiento
+  HBAC Services: sshd
+  accessruletype: allow
+  ipauniqueid: db426dfc-d743-11f1-9458-000c29aa968d
+  objectclass: ipaassociation, ipahbacrule
+
+  dn: ipaUniqueID=1b1b20bc-d8c1-11f1-aac8-000c29aa968d,cn=hbac,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Rule name: hbac-sistemas-sudo
+  Description: Permitir sudo limitado al grupo de sistemas en gestion
+  Enabled: True
+  User Groups: grp-servidores
+  Host Groups: hg-gestion
+  HBAC Services: sudo
+  accessruletype: allow
+  ipauniqueid: 1b1b20bc-d8c1-11f1-aac8-000c29aa968d
+  objectclass: ipaassociation, ipahbacrule
+-----------------------------
+Number of entries returned 10
+-----------------------------
+=== REGLAS SUDO ===
+
+=== ipa sudorule-find --all ===
+--------------------
+2 Sudo Rules matched
+--------------------
+  dn: ipaUniqueID=958f8e04-d746-11f1-87d7-000c29aa968d,cn=sudorules,cn=sudo,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Rule name: sudo-redes
+  Enabled: True
+  User Groups: grp-redes
+  Host Groups: hg-infraestructura
+  Sudo Allow Command Groups: cmd-redes
+  ipauniqueid: 958f8e04-d746-11f1-87d7-000c29aa968d
+  objectclass: ipaassociation, ipasudorule
+
+  dn: ipaUniqueID=945f4826-d746-11f1-ac46-000c29aa968d,cn=sudorules,cn=sudo,dc=ipa,dc=g04,dc=ci0144,dc=cr
+  Rule name: sudo-sistemas
+  Enabled: True
+  User Groups: grp-servidores
+  Host Groups: hg-gestion
+  Sudo Allow Command Groups: cmd-sistemas
+  ipauniqueid: 945f4826-d746-11f1-ac46-000c29aa968d
+  objectclass: ipaassociation, ipasudorule
+----------------------------
+Number of entries returned 2
+----------------------------
+=== POLITICA DE CONTRASEÑAS ===
+
+=== ipa pwpolicy-show ===
+  Group: global_policy
+  Max lifetime (days): 0
+  Min lifetime (hours): 1
+  History size: 5
+  Character classes: 0
+  Min length: 12
+  Max failures: 5
+  Failure reset interval: 60
+  Lockout duration: 600
+  Grace login limit: -1
+=== REPLICACION LDAP ===
+
+=== ipa topologysegment-find domain ===
+-----------------
+1 segment matched
+-----------------
+  Segment name: ipa01.lim.ipa.g04.ci0144.cr-to-ipa01.sjo.ipa.g04.ci0144.cr
+  Left node: ipa01.lim.ipa.g04.ci0144.cr
+  Right node: ipa01.sjo.ipa.g04.ci0144.cr
+  Connectivity: both
+----------------------------
+Number of entries returned 1
+----------------------------
+=== REPLICACION CA ===
+
+=== ipa topologysegment-find ca ===
+-----------------
+1 segment matched
+-----------------
+  Segment name: ipa01.lim.ipa.g04.ci0144.cr-to-ipa01.sjo.ipa.g04.ci0144.cr
+  Left node: ipa01.lim.ipa.g04.ci0144.cr
+  Right node: ipa01.sjo.ipa.g04.ci0144.cr
+  Connectivity: both
+----------------------------
+Number of entries returned 1
+----------------------------
+=== ZONAS DNS ===
+
+=== ipa dnszone-find ===
+  Zone name: ipa.g04.ci0144.cr.
+  Active zone: True
+  Authoritative nameserver: ipa01.sjo.ipa.g04.ci0144.cr.
+  Administrator e-mail address: hostmaster.ipa.g04.ci0144.cr.
+  SOA serial: 1794428437
+  SOA refresh: 3600
+  SOA retry: 900
+  SOA expire: 1209600
+  SOA minimum: 3600
+  BIND update policy: grant IPA.G04.CI0144.CR krb5-self * A; grant IPA.G04.CI0144.CR krb5-self * AAAA; grant IPA.G04.CI0144.CR krb5-self * SSHFP;
+  Dynamic update: True
+  Allow query: any;
+  Allow transfer: none;
+----------------------------
+Number of entries returned 1
+----------------------------
+=== MAPAS AUTOMOUNT ===
+
+=== ipa automountmap-find default ===
+------------------------
+2 automount maps matched
+------------------------
+  Map: auto.direct
+
+  Map: auto.master
+----------------------------
+Number of entries returned 2
+----------------------------
+
+=== ipa automountkey-find default auto.direct ===
+-------------------------
+15 automount keys matched
+-------------------------
+  Key: /home/admin01
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/admin01
+
+  Key: /home/admin02
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/admin02
+
+  Key: /home/admin03
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/admin03
+
+  Key: /home/redes01
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/redes01
+
+  Key: /home/redes02
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/redes02
+
+  Key: /home/redes03
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/redes03
+
+  Key: /home/sistemas01
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/sistemas01
+
+  Key: /home/sistemas02
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/sistemas02
+
+  Key: /home/sistemas03
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/sistemas03
+
+  Key: /home/soporte01
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/soporte01
+
+  Key: /home/soporte02
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/soporte02
+
+  Key: /home/soporte03
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/soporte03
+
+  Key: /home/usuario01
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/usuario01
+
+  Key: /home/usuario02
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/usuario02
+
+  Key: /home/usuario03
+  Mount information: -fstype=nfs4,vers=4.1,sec=krb5p,proto=tcp archivos01.sjo.int.g04.ci0144.cr:/operacional/homes/usuario03
+-----------------------------
+Number of entries returned 15
+-----------------------------
+=== EXPORTACIONES NFS ===
+/export/rear  	10.4.1.20(sync,wdelay,hide,no_subtree_check,fsid=0,sec=sys,ro,secure,root_squash,no_all_squash)
+/export/rear  	10.4.17.10(sync,wdelay,hide,no_subtree_check,fsid=0,sec=sys,ro,secure,root_squash,no_all_squash)
+/export/rear  	10.4.1.250(sync,wdelay,hide,no_subtree_check,fsid=0,sec=sys,ro,secure,root_squash,no_all_squash)
+/export/rear/dns01.sjo
+		10.4.1.20(sync,wdelay,hide,no_subtree_check,mountpoint,anonuid=65001,anongid=65001,sec=sys,rw,secure,root_squash,all_squash)
+/export/rear/dns01.sjo
+		10.4.1.250(sync,wdelay,hide,no_subtree_check,mountpoint,anonuid=65001,anongid=65001,sec=sys,ro,secure,root_squash,all_squash)
+/export/rear/dhcp01.lim
+		10.4.17.10(sync,wdelay,hide,no_subtree_check,mountpoint,anonuid=65002,anongid=65002,sec=sys,rw,secure,root_squash,all_squash)
+=== INVENTARIO DE RESPALDOS REMOTOS ===
+/srv/backups/freeipa/ipa01.sjo/ipa-full-2026-11-11-15-15-38/ipa-full.tar (4229791 bytes)
+/srv/backups/freeipa/ipa01.sjo/ipa-full-2026-11-11-15-15-38/header (170 bytes)
+/srv/backups/freeipa/ipa01.sjo/ipa-full-2026-11-11-15-45-28/header (170 bytes)
+/srv/backups/freeipa/ipa01.sjo/ipa-full-2026-11-11-15-45-28/ipa-full.tar (4424241 bytes)
+/srv/backups/freeipa/ipa01.sjo/ipa-full-2026-11-11-15-45-28/SHA256SUMS (152 bytes)
+/srv/backups/rear/dns01.sjo/dns01/rear-dns01.iso (943949824 bytes)
+/srv/backups/rear/dns01.sjo/dns01/VERSION (291 bytes)
+/srv/backups/rear/dns01.sjo/dns01/README (202 bytes)
+/srv/backups/rear/dns01.sjo/dns01/rear-dns01.log (142303 bytes)
+/srv/backups/rear/dns01.sjo/dns01/backup.tar.gz (2208653371 bytes)
+/srv/backups/rear/dns01.sjo/dns01/backup.log (3119660 bytes)
+/srv/backups/rear/dns01.sjo/dns01/selinux.autorelabel (0 bytes)
+/srv/backups/rear/dhcp01.lim/dhcp01/rear-dhcp01.iso (943925248 bytes)
+/srv/backups/rear/dhcp01.lim/dhcp01/VERSION (292 bytes)
+/srv/backups/rear/dhcp01.lim/dhcp01/README (202 bytes)
+/srv/backups/rear/dhcp01.lim/dhcp01/rear-dhcp01.log (141314 bytes)
+/srv/backups/rear/dhcp01.lim/dhcp01/backup.tar.gz (2243908422 bytes)
+/srv/backups/rear/dhcp01.lim/dhcp01/backup.log (3145705 bytes)
+/srv/backups/rear/dhcp01.lim/dhcp01/selinux.autorelabel (0 bytes)
+/export/rear/dns01.sjo/dns01/rear-dns01.iso (943949824 bytes)
+/export/rear/dns01.sjo/dns01/VERSION (291 bytes)
+/export/rear/dns01.sjo/dns01/README (202 bytes)
+/export/rear/dns01.sjo/dns01/rear-dns01.log (142303 bytes)
+/export/rear/dns01.sjo/dns01/backup.tar.gz (2208653371 bytes)
+/export/rear/dns01.sjo/dns01/backup.log (3119660 bytes)
+/export/rear/dns01.sjo/dns01/selinux.autorelabel (0 bytes)
+/export/rear/dhcp01.lim/dhcp01/rear-dhcp01.iso (943925248 bytes)
+/export/rear/dhcp01.lim/dhcp01/VERSION (292 bytes)
+/export/rear/dhcp01.lim/dhcp01/README (202 bytes)
+/export/rear/dhcp01.lim/dhcp01/rear-dhcp01.log (141314 bytes)
+/export/rear/dhcp01.lim/dhcp01/backup.tar.gz (2243908422 bytes)
+/export/rear/dhcp01.lim/dhcp01/backup.log (3145705 bytes)
+/export/rear/dhcp01.lim/dhcp01/selinux.autorelabel (0 bytes)
+=== RECEPCION AUTOMATICA DE RESPALDOS ===
+● ipa-backup-ingest.timer - Revisión periódica de respaldos FreeIPA recibidos
+     Loaded: loaded (/etc/systemd/system/ipa-backup-ingest.timer; enabled; preset: disabled)
+     Active: active (waiting) since Wed 2026-11-11 15:41:35 EST; 7h ago
+      Until: Wed 2026-11-11 15:41:35 EST; 7h ago
+    Trigger: Wed 2026-11-11 23:35:00 EST; 4min 52s left
+   Triggers: ● ipa-backup-ingest.service
+
+Nov 11 15:41:35 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: Started Revisión periódica de respaldos FreeIPA recibidos.
+Nov 11 23:10:03 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: Starting Validar y archivar respaldos remotos de FreeIPA...
+Nov 11 23:10:03 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: ipa-backup-ingest.service: Deactivated successfully.
+Nov 11 23:10:03 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: Finished Validar y archivar respaldos remotos de FreeIPA.
+Nov 11 23:15:04 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: Starting Validar y archivar respaldos remotos de FreeIPA...
+Nov 11 23:15:04 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: ipa-backup-ingest.service: Deactivated successfully.
+Nov 11 23:15:04 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: Finished Validar y archivar respaldos remotos de FreeIPA.
+Nov 11 23:20:04 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: Starting Validar y archivar respaldos remotos de FreeIPA...
+Nov 11 23:20:04 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: ipa-backup-ingest.service: Deactivated successfully.
+Nov 11 23:20:04 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: Finished Validar y archivar respaldos remotos de FreeIPA.
+Nov 11 23:25:04 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: Starting Validar y archivar respaldos remotos de FreeIPA...
+Nov 11 23:25:04 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: ipa-backup-ingest.service: Deactivated successfully.
+Nov 11 23:25:04 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: Finished Validar y archivar respaldos remotos de FreeIPA.
+Nov 11 23:30:05 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: Starting Validar y archivar respaldos remotos de FreeIPA...
+Nov 11 23:30:05 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: ipa-backup-ingest.service: Deactivated successfully.
+Nov 11 23:30:05 ipa01.lim.ipa.g04.ci0144.cr systemd[1]: Finished Validar y archivar respaldos remotos de FreeIPA.

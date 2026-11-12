@@ -1,0 +1,258 @@
+Configuring client side components
+Client hostname: ipa01.lim.ipa.g04.ci0144.cr
+Realm: IPA.G04.CI0144.CR
+DNS Domain: ipa.g04.ci0144.cr
+IPA Server: ipa01.sjo.ipa.g04.ci0144.cr
+BaseDN: dc=ipa,dc=g04,dc=ci0144,dc=cr
+Skipping chrony configuration
+Successfully retrieved CA cert
+    Subject:     CN=Certificate Authority,O=IPA.G04.CI0144.CR
+    Issuer:      CN=Certificate Authority,O=IPA.G04.CI0144.CR
+    Valid From:  2026-11-03 01:33:07+00:00
+    Valid Until: 2046-11-03 00:33:07+00:00
+
+Enrolled in IPA realm IPA.G04.CI0144.CR
+Created /etc/ipa/default.conf
+Configured /etc/sssd/sssd.conf
+Systemwide CA database updated.
+Adding SSH public key from /etc/ssh/ssh_host_ecdsa_key.pub
+Adding SSH public key from /etc/ssh/ssh_host_ed25519_key.pub
+Adding SSH public key from /etc/ssh/ssh_host_rsa_key.pub
+SSSD enabled
+Configured /etc/openldap/ldap.conf
+Configured /etc/ssh/ssh_config
+Configured /etc/ssh/sshd_config.d/04-ipa.conf
+Configuring ipa.g04.ci0144.cr as NIS domain.
+Configured /etc/krb5.conf for IPA realm IPA.G04.CI0144.CR
+Client configuration complete.
+The ipa-client-install command was successful
+This program will set up IPA client.
+Version 4.13.4
+
+
+Lookup failed: Preferred host ipa01.lim.ipa.g04.ci0144.cr does not provide DNS.
+Reverse DNS resolution of address 10.4.2.10 (ipa01.sjo.ipa.g04.ci0144.cr) failed. Clients may not function properly. Please check your DNS setup. (Note that this check queries IPA DNS directly and ignores /etc/hosts.)
+
+Checking DNS forwarders, please wait ...
+Run connection check to master
+Connection check OK
+Disabled p11-kit-proxy
+Configuring directory server (dirsrv). Estimated time: 30 seconds
+  [1/41]: creating directory server instance
+Validate installation settings ...
+Create file system structures ...
+Perform SELinux labeling ...
+Create database backend: dc=ipa,dc=g04,dc=ci0144,dc=cr ...
+Perform post-installation tasks ...
+  [2/41]: tune ldbm plugin
+  [3/41]: adding default schema
+  [4/41]: enabling memberof plugin
+  [5/41]: enabling winsync plugin
+  [6/41]: configure password logging
+  [7/41]: configuring replication version plugin
+  [8/41]: enabling IPA enrollment plugin
+  [9/41]: configuring krbPrincipalMatch plugin
+  [10/41]: configuring uniqueness plugin
+  [11/41]: configuring uuid plugin
+  [12/41]: configuring modrdn plugin
+  [13/41]: configuring DNS plugin
+  [14/41]: enabling entryUSN plugin
+  [15/41]: configuring lockout plugin
+  [16/41]: configuring graceperiod plugin
+  [17/41]: configuring topology plugin
+  [18/41]: creating indices
+  [19/41]: enabling referential integrity plugin
+  [20/41]: configuring certmap.conf
+  [21/41]: configure new location for managed entries
+  [22/41]: configure dirsrv ccache and keytab
+  [23/41]: enabling SASL mapping fallback
+  [24/41]: restarting directory server
+  [25/41]: creating DS keytab
+  [26/41]: ignore time skew for initial replication
+  [27/41]: setting up initial replication
+Starting replication, please wait until this has completed.
+Update in progress, 1 seconds elapsedUpdate in progress, 2 seconds elapsedUpdate in progress, 3 seconds elapsedUpdate in progress, 4 seconds elapsedUpdate in progress, 5 seconds elapsedUpdate in progress, 6 seconds elapsedUpdate in progress, 7 seconds elapsedUpdate in progress, 8 seconds elapsed
+Update succeeded
+
+  [28/41]: prevent time skew after initial replication
+  [29/41]: adding sasl mappings to the directory
+  [30/41]: updating schema
+  [31/41]: setting Auto Member configuration
+  [32/41]: enabling S4U2Proxy delegation
+  [33/41]: initializing group membership
+  [34/41]: adding master entry
+  [35/41]: initializing domain level
+  [36/41]: configuring Posix uid/gid generation
+  [37/41]: adding replication acis
+  [38/41]: activating sidgen plugin
+  [39/41]: activating extdom plugin
+  [40/41]: configuring directory to start on boot
+  [41/41]: restarting directory server
+Done configuring directory server (dirsrv).
+Configuring Kerberos KDC (krb5kdc)
+  [1/6]: configuring KDC
+  [2/6]: adding the password extension to the directory
+  [3/6]: creating anonymous principal
+  [4/6]: starting the KDC
+  [5/6]: configuring KDC to start on boot
+  [6/6]: enable PAC ticket signature support
+Done configuring Kerberos KDC (krb5kdc).
+Configuring kadmin
+  [1/2]: starting kadmin 
+  [2/2]: configuring kadmin to start on boot
+Done configuring kadmin.
+Configuring directory server (dirsrv)
+  [1/3]: configuring TLS for DS instance
+Could not add certificate to service ldap/ipa01.lim.ipa.g04.ci0144.cr@IPA.G04.CI0144.CR entry: no modifications to be performed
+  [2/3]: importing CA certificates from LDAP
+  [3/3]: restarting directory server
+Done configuring directory server (dirsrv).
+Configuring the web interface (httpd)
+  [1/21]: stopping httpd
+  [2/21]: backing up ssl.conf
+  [3/21]: configuring mod_ssl certificate paths
+  [4/21]: setting mod_ssl protocol list
+  [5/21]: configuring mod_ssl log directory
+  [6/21]: disabling mod_ssl OCSP
+  [7/21]: adding URL rewriting rules
+  [8/21]: configuring httpd
+Nothing to do for configure_httpd_wsgi_conf
+  [9/21]: setting up httpd keytab
+  [10/21]: configuring Gssproxy
+  [11/21]: setting up ssl
+Could not add certificate to service HTTP/ipa01.lim.ipa.g04.ci0144.cr@IPA.G04.CI0144.CR entry: no modifications to be performed
+  [12/21]: configure certmonger for renewals
+  [13/21]: publish CA cert
+  [14/21]: clean up any existing httpd ccaches
+  [15/21]: enable ccache sweep
+  [16/21]: configuring SELinux for httpd
+  [17/21]: create KDC proxy config
+  [18/21]: enable KDC proxy
+  [19/21]: starting httpd
+  [20/21]: configuring httpd to start on boot
+  [21/21]: enabling oddjobd
+Done configuring the web interface (httpd).
+Configuring ipa-otpd
+  [1/2]: starting ipa-otpd 
+  [2/2]: configuring ipa-otpd to start on boot
+Done configuring ipa-otpd.
+Custodia uses 'ipa01.sjo.ipa.g04.ci0144.cr' as master peer.
+Configuring ipa-custodia
+  [1/4]: Generating ipa-custodia config file
+  [2/4]: Generating ipa-custodia keys
+  [3/4]: starting ipa-custodia 
+  [4/4]: configuring ipa-custodia to start on boot
+Done configuring ipa-custodia.
+Configuring certificate server (pki-tomcatd). Estimated time: 3 minutes
+  [1/33]: creating certificate server db
+  [2/33]: ignore time skew for initial replication
+  [3/33]: setting up initial replication
+Starting replication, please wait until this has completed.
+Update in progress, 1 seconds elapsedUpdate in progress, 2 seconds elapsedUpdate in progress, 3 seconds elapsedUpdate in progress, 4 seconds elapsedUpdate in progress, 5 seconds elapsedUpdate in progress, 6 seconds elapsedUpdate in progress, 7 seconds elapsed
+Update succeeded
+
+  [4/33]: revert time skew after initial replication
+  [5/33]: creating ACIs for admin
+  [6/33]: creating installation admin user
+  [7/33]: configuring certificate server instance
+  [8/33]: stopping certificate server instance to update CS.cfg
+  [9/33]: backing up CS.cfg
+  [10/33]: Add ipa-pki-wait-running
+Set start up timeout of pki-tomcatd service to 90 seconds
+  [11/33]: secure AJP connector
+  [12/33]: reindex attributes
+  [13/33]: exporting Dogtag certificate store pin
+  [14/33]: disabling nonces
+  [15/33]: set up CRL publishing
+  [16/33]: enable PKIX certificate path discovery and validation
+  [17/33]: authorizing RA to modify profiles
+  [18/33]: authorizing RA to manage lightweight CAs
+  [19/33]: Ensure lightweight CAs container exists
+  [20/33]: Enable lightweight CA monitor
+  [21/33]: Ensuring backward compatibility
+  [22/33]: destroying installation admin user
+  [23/33]: updating IPA configuration
+  [24/33]: starting certificate server instance
+  [25/33]: Finalize replication settings
+  [26/33]: configure certmonger for renewals
+  [27/33]: Importing RA key
+  [28/33]: configure certificate renewals
+  [29/33]: Configure HTTP to proxy connections
+  [30/33]: enabling CA instance
+  [31/33]: importing IPA certificate profiles
+Lookup failed: Preferred host ipa01.lim.ipa.g04.ci0144.cr does not provide CA.
+Getting PKI server info from /pki/v2/info
+  [32/33]: configuring certmonger renewal for lightweight CAs
+  [33/33]: deploying ACME service
+Done configuring certificate server (pki-tomcatd).
+Configuring Kerberos KDC (krb5kdc)
+  [1/1]: installing X509 Certificate for PKINIT
+Done configuring Kerberos KDC (krb5kdc).
+Applying LDAP updates
+Upgrading IPA:. Estimated time: 1 minute 30 seconds
+  [1/10]: stopping directory server
+  [2/10]: saving configuration
+  [3/10]: disabling listeners
+  [4/10]: enabling DS global lock
+  [5/10]: disabling Schema Compat
+  [6/10]: starting directory server
+  [7/10]: upgrading server
+dnaRemoteBindMethod is set on the global DNA entry already.
+dnaRemoteBindMethod is set on the global DNA entry already.
+  [8/10]: stopping directory server
+  [9/10]: restoring configuration
+  [10/10]: starting directory server
+Done.
+Finalize replication settings
+Restarting the KDC
+dnssec-validation yes
+Configuring DNS (named)
+  [1/9]: generating rndc key file
+  [2/9]: setting up our own record
+  [3/9]: adding NS record to the zones
+  [4/9]: setting up kerberos principal
+  [5/9]: setting up LDAPI autobind
+  [6/9]: setting up named.conf
+created new /etc/named.conf
+created named user config '/etc/named/ipa-ext.conf'
+created named user config '/etc/named/ipa-options-ext.conf'
+created named user config '/etc/named/ipa-logging-ext.conf'
+  [7/9]: setting up server configuration
+  [8/9]: configuring named to start on boot
+  [9/9]: changing resolv.conf to point to ourselves
+Done configuring DNS (named).
+Restarting the web server to pick up resolv.conf changes
+Configuring DNS key synchronization service (ipa-dnskeysyncd)
+  [1/7]: checking status
+  [2/7]: setting up bind-dyndb-ldap working directory
+  [3/7]: setting up kerberos principal
+  [4/7]: setting up SoftHSM
+  [5/7]: adding DNSSEC containers
+DNSSEC container exists (step skipped)
+  [6/7]: creating replica keys
+  [7/7]: configuring ipa-dnskeysyncd to start on boot
+Done configuring DNS key synchronization service (ipa-dnskeysyncd).
+Restarting ipa-dnskeysyncd
+Restarting named
+Updating DNS system records
+
+Global DNS configuration in LDAP server is empty
+You can use 'dnsconfig-mod' command to set global DNS options that
+would override settings in local named.conf files
+
+Configuring SID generation
+  [1/7]: adding RID bases
+RID bases already set, nothing to do
+  [2/7]: creating samba domain object
+Samba domain object already exists
+  [3/7]: adding admin(group) SIDs
+Admin SID already set, nothing to do
+Admin group SID already set, nothing to do
+  [4/7]: updating Kerberos config
+'dns_lookup_kdc' already set to 'true', nothing to do.
+  [5/7]: activating sidgen task
+  [6/7]: restarting Directory Server to take MS PAC and LDAP plugins changes into account
+  [7/7]: adding fallback group
+Fallback group already set, nothing to do
+Done.
+The ipa-replica-install command was successful
