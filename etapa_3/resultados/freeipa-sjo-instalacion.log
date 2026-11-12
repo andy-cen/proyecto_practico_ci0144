@@ -1,0 +1,33 @@
+2026-11-03T01:28:13Z INFO Checking DNS domain ipa.g04.ci0144.cr., please wait ...
+2026-11-03T01:28:13Z WARNING DNS check for domain ipa.g04.ci0144.cr. failed: All nameservers failed to answer the query ipa.g04.ci0144.cr. IN SOA: Server Do53:10.4.1.21@53 answered SERVFAIL.
+2026-11-03T01:28:14Z INFO Synchronizing time
+2026-11-03T01:28:14Z WARNING No SRV records of NTP servers found and no NTP server or pool address was provided.
+2026-11-03T01:28:15Z INFO Attempting to sync time with chronyc.
+2026-11-03T01:28:21Z INFO Time synchronization was successful.
+2026-11-03T01:28:21Z INFO Validate installation settings ...
+2026-11-03T01:28:22Z INFO Create file system structures ...
+2026-11-03T01:28:23Z INFO Perform SELinux labeling ...
+2026-11-03T01:29:19Z INFO Create database backend: dc=ipa,dc=g04,dc=ci0144,dc=cr ...
+2026-11-03T01:29:19Z INFO Perform post-installation tasks ...
+2026-11-03T01:37:51Z INFO Set start up timeout of pki-tomcatd service to 90 seconds
+2026-11-03T01:38:36Z INFO Connecting to https://localhost:8443
+2026-11-03T01:38:36Z INFO Getting PKI server info from /pki/v2/info
+2026-11-03T01:39:45Z INFO Getting PKI server info from /pki/v2/info
+2026-11-03T01:39:47Z INFO Getting PKI server info from /pki/v2/info
+2026-11-03T01:39:52Z INFO Getting PKI server info from /pki/v2/info
+2026-11-03T01:39:53Z INFO Getting PKI server info from /pki/v2/info
+2026-11-03T01:39:54Z INFO Getting PKI server info from /pki/v2/info
+2026-11-03T01:39:56Z INFO Getting PKI server info from /pki/v2/info
+2026-11-03T01:40:06Z INFO Connecting to https://ipa01.sjo.ipa.g04.ci0144.cr:8443
+2026-11-03T01:40:06Z INFO Getting PKI server info from /pki/v2/info
+2026-11-03T01:41:19Z INFO Nothing to do for configure_httpd_wsgi_conf
+2026-11-03T01:41:21Z INFO Connecting to https://ipa01.sjo.ipa.g04.ci0144.cr:8443
+2026-11-03T01:41:21Z INFO Getting PKI server info from /pki/v2/info
+2026-11-03T01:41:42Z INFO Connecting to https://ipa01.sjo.ipa.g04.ci0144.cr:8443
+2026-11-03T01:41:42Z INFO Getting PKI server info from /pki/v2/info
+2026-11-03T01:43:16Z INFO dnssec-validation yes
+2026-11-03T01:43:34Z INFO created new /etc/named.conf
+2026-11-03T01:43:34Z INFO created named user config '/etc/named/ipa-ext.conf'
+2026-11-03T01:43:34Z INFO created named user config '/etc/named/ipa-options-ext.conf'
+2026-11-03T01:43:34Z INFO created named user config '/etc/named/ipa-logging-ext.conf'
+2026-11-03T01:44:59Z INFO The ipa-server-install command was successful
