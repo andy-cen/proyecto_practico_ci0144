@@ -1,0 +1,8 @@
+[Unit]
+Description=Validar y archivar respaldos remotos de FreeIPA
+RequiresMountsFor=/srv/backups
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/sbin/ipa-backup-ingest.sh

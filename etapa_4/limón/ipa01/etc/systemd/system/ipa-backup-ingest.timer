@@ -1,0 +1,10 @@
+[Unit]
+Description=Revisión periódica de respaldos FreeIPA recibidos
+
+[Timer]
+OnCalendar=*:0/5
+Persistent=true
+Unit=ipa-backup-ingest.service
+
+[Install]
+WantedBy=timers.target

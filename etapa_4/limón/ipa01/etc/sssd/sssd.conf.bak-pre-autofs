@@ -1,0 +1,41 @@
+[domain/ipa.g04.ci0144.cr]
+
+id_provider = ipa
+dns_discovery_domain = ipa.g04.ci0144.cr
+ipa_server = ipa01.lim.ipa.g04.ci0144.cr
+ipa_domain = ipa.g04.ci0144.cr
+ipa_hostname = ipa01.lim.ipa.g04.ci0144.cr
+auth_provider = ipa
+chpass_provider = ipa
+access_provider = ipa
+cache_credentials = REDACTED
+ldap_tls_cacert = /etc/ipa/ca.crt
+krb5_store_password_if_offline = True
+sudo_provider = ipa
+autofs_provider = ipa
+subdomains_provider = ipa
+session_provider = ipa
+hostid_provider = ipa
+ipa_server_mode = True
+[sssd]
+services = nss, pam, ssh, sudo, ifp
+
+domains = ipa.g04.ci0144.cr
+[nss]
+homedir_substring = /home
+
+[pam]
+
+[sudo]
+
+[autofs]
+
+[ssh]
+
+[pac]
+
+[ifp]
+allowed_uids = ipaapi, root
+
+[session_recording]
+
