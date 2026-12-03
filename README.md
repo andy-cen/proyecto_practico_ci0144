@@ -182,6 +182,67 @@ La Etapa 3 incorpora los resultados de integración, las pruebas de autenticaci�
 
 ---
 
+## Etapa 4 – Servicios de aplicación, alta disponibilidad y operación
+
+Durante la **[Etapa 4](./etapa_4/)** se incorporaron servicios de aplicación, mecanismos de alta disponibilidad y monitoreo a nivel de aplicación sobre la infraestructura existente.
+
+La implementación comprende:
+
+- **Plataforma web y de datos:** Apache 2.4 con hosts virtuales, HTTPS y certificados de FreeIPA; MariaDB 10.11 LTS con cuentas independientes, respaldos mediante `mariabackup` y recuperación a un punto en el tiempo.
+- **Aplicaciones:** Moodle (`aula`), Nextcloud (`nube`) y GLPI (`soporte`), con autenticación centralizada mediante FreeIPA, mapeo de grupos y personalización institucional.
+- **Alta disponibilidad:** servidores web activo-activo en SJO y LIM, almacenamiento compartido NFSv4.1, balanceadores HAProxy redundantes en CAR con persistencia por cookies y VIP gestionada mediante Keepalived y VRRP.
+- **Replicación y conmutación:** MariaDB primario-réplica mediante GTID, promoción manual y pruebas de caída de la capa web, el balanceador activo y la base de datos.
+- **Operación:** monitoreo HTTPS con Prometheus, Blackbox Exporter y Grafana, indicadores SLI/SLO, alertas mediante Telegram, rutas de escalamiento, guías de respuesta y simulacro de incidente.
+- **Rendimiento:** pruebas de carga de Moodle, identificación de saturación, optimización y comparación con la línea base (pendiente de consolidar resultados).
+
+### Infraestructura por sede
+
+La Etapa 4 mantiene los servidores de las etapas anteriores y agrega las capas web y de base de datos en SJO y LIM, junto con dos balanceadores en CAR.
+
+#### [San José (SJO)](./etapa_4/san_josé/)
+
+| Servidor | Función |
+|---|---|
+| [firewall01](./etapa_4/san_josé/firewall01/) | Firewall, VLAN, NAT, IPsec y DHCP Relay |
+| [dhcp01](./etapa_4/san_josé/dhcp01/) | DHCP principal, reservas y alta disponibilidad |
+| [dns01](./etapa_4/san_josé/dns01/) | DNS primario oculto, DNSSEC y registros de aplicaciones |
+| [resolver01](./etapa_4/san_josé/resolver01/) | Resolución DNS recursiva interna |
+| [monitoreo01](./etapa_4/san_josé/monitoreo01/) | Monitoreo de infraestructura y aplicaciones, registros y alertas |
+| [ipa01](./etapa_4/san_josé/ipa01/) | FreeIPA principal, autenticación y CA interna |
+| [archivos01](./etapa_4/san_josé/archivos01/) | NFSv4.1 con Kerberos y almacenamiento compartido de aplicaciones |
+| [web01](./etapa_4/san_josé/web01/) | Apache, PHP-FPM, Moodle, Nextcloud y GLPI |
+| [db01](./etapa_4/san_josé/db01/) | MariaDB primario, respaldos y recuperación |
+
+#### [Limón (LIM)](./etapa_4/limón/)
+
+| Servidor | Función |
+|---|---|
+| [firewall01](./etapa_4/limón/firewall01/) | Firewall, VLAN, NAT, IPsec y DHCP Relay |
+| [dhcp01](./etapa_4/limón/dhcp01/) | DHCP secundario `hot-standby` y reservas |
+| [dns01](./etapa_4/limón/dns01/) | DNS secundario autoritativo y transferencias TSIG |
+| [ipa01](./etapa_4/limón/ipa01/) | Réplica FreeIPA con DNS y CA interna |
+| [web01](./etapa_4/limón/web01/) | Segunda instancia web activo-activo con Apache y las tres aplicaciones |
+| [db01](./etapa_4/limón/db01/) | Réplica MariaDB mediante GTID y promoción ante fallos |
+
+#### [Cartago (CAR)](./etapa_4/cartago/)
+
+| Servidor | Función |
+|---|---|
+| [firewall01](./etapa_4/cartago/firewall01/) | Firewall, VLAN, NAT, IPsec y DHCP Relay |
+| [dhcp01](./etapa_4/cartago/dhcp01/) | DHCP local, ámbitos y reservas |
+| [dns01](./etapa_4/cartago/dns01/) | DNS secundario autoritativo y transferencias TSIG |
+| [ipa01](./etapa_4/cartago/ipa01/) | Réplica FreeIPA para LDAP, Kerberos y DNS integrado, sin CA |
+| [ha01](./etapa_4/cartago/ha01/) | HAProxy y Keepalived, balanceador principal |
+| [ha02](./etapa_4/cartago/ha02/) | HAProxy y Keepalived, balanceador secundario |
+
+### Documentación y arquitectura
+
+La documentación contempla la arquitectura consolidada, configuración de los servicios, pruebas de conmutación, simulacro de incidente, análisis de rendimiento y bitácora del periodo.
+
+- [Figuras de arquitectura](./etapa_4/figuras/)
+
+---
+
 ## Estructura del repositorio
 
 ```text
@@ -232,30 +293,58 @@ proyecto_practico_ci0144/
 │       ├── firewall01/
 │       ├── monitoreo01/
 │       └── resolver01/
-└── etapa_3/
+├── etapa_3/
+│   ├── docs/
+│   ├── figuras/
+│   ├── cartago/
+│   │   ├── dhcp01/
+│   │   ├── dns01/
+│   │   ├── firewall01/
+│   │   └── ipa01/
+│   ├── limón/
+│   │   ├── dhcp01/
+│   │   ├── dns01/
+│   │   ├── firewall01/
+│   │   └── ipa01/
+│   └── san_josé/
+│       ├── archivos01/
+│       ├── dhcp01/
+│       ├── dns01/
+│       ├── firewall01/
+│       ├── ipa01/
+│       ├── monitoreo01/
+│       └── resolver01/
+└── etapa_4/
     ├── docs/
     ├── figuras/
+    ├── resultados/
     ├── cartago/
     │   ├── dhcp01/
     │   ├── dns01/
     │   ├── firewall01/
+    │   ├── ha01/
+    │   ├── ha02/
     │   └── ipa01/
     ├── limón/
+    │   ├── db01/
     │   ├── dhcp01/
     │   ├── dns01/
     │   ├── firewall01/
-    │   └── ipa01/
+    │   ├── ipa01/
+    │   └── web01/
     └── san_josé/
         ├── archivos01/
+        ├── db01/
         ├── dhcp01/
         ├── dns01/
         ├── firewall01/
         ├── ipa01/
         ├── monitoreo01/
-        └── resolver01/
+        ├── resolver01/
+        └── web01/
 ```
 
-Cada etapa y sede organiza sus configuraciones, scripts, documentación y evidencias por separado para facilitar la revisión y la trazabilidad. La estructura de `etapa_3/` refleja todos los servidores vigentes, incluso aquellos cuya configuración principal se documentó en etapas previas. **No deben publicarse respaldos completos, keytabs Kerberos, contraseñas, claves privadas de la CA ni archivos que contengan otros secretos.**
+Cada etapa y sede organiza sus configuraciones, scripts, documentación y evidencias por separado para facilitar la revisión y la trazabilidad. Las estructuras de `etapa_3/` y `etapa_4/` reflejan los servidores de cada etapa, incluso aquellos cuya configuración principal se documentó en etapas previas. **No deben publicarse respaldos completos, keytabs Kerberos, contraseñas, claves privadas de la CA ni archivos que contengan otros secretos.**
 
 ---
 
