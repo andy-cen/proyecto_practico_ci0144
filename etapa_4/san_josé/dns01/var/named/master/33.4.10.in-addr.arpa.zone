@@ -1,0 +1,13 @@
+$TTL 3600
+@ IN SOA ns1.g04.ci0144.cr. hostmaster.g04.ci0144.cr. (
+    2026110504
+    3600
+    900
+    1209600
+    300
+)
+    IN NS ns1.g04.ci0144.cr.
+    IN NS ns2.g04.ci0144.cr.
+
+1  IN PTR firewall01.car.int.g04.ci0144.cr.
+10 IN PTR dhcp01.car.int.g04.ci0144.cr.

@@ -1,0 +1,11 @@
+[Unit]
+Description=Respaldo semanal de FreeIPA SJO hacia LIM
+
+[Timer]
+OnCalendar=Sun *-*-* 02:00:00 America/Costa_Rica
+Persistent=true
+AccuracySec=1min
+Unit=ipa-backup-remote.service
+
+[Install]
+WantedBy=timers.target
