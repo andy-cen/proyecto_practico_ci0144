@@ -315,9 +315,7 @@ proyecto_practico_ci0144/
 │       ├── monitoreo01/
 │       └── resolver01/
 └── etapa_4/
-    ├── docs/
     ├── figuras/
-    ├── resultados/
     ├── cartago/
     │   ├── dhcp01/
     │   ├── dns01/
