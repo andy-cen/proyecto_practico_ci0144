@@ -1,0 +1,2 @@
+# CI-0144 - Etapa 4 - Tareas programadas de Moodle
+* * * * * apache /usr/bin/php /var/www/moodle/admin/cli/cron.php >/dev/null 2>&1

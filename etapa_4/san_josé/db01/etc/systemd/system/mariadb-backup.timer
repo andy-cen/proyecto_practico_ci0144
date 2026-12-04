@@ -1,0 +1,10 @@
+[Unit]
+Description=CI-0144 - Temporizador de respaldo MariaDB
+
+[Timer]
+OnCalendar=*-*-* 02:00:00 America/Costa_Rica
+Persistent=true
+Unit=mariadb-backup.service
+
+[Install]
+WantedBy=timers.target
