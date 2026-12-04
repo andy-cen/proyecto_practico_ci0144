@@ -1,0 +1,17 @@
+[realms]
+   IPA.G04.CI0144.CR = {
+      kdc = ipa01.car.ipa.g04.ci0144.cr:88
+      master_kdc = ipa01.car.ipa.g04.ci0144.cr:88
+      admin_server = ipa01.car.ipa.g04.ci0144.cr:749
+      kpasswd_server = ipa01.car.ipa.g04.ci0144.cr:464
+      default_domain = ipa.g04.ci0144.cr
+      auto_fast_armor = true
+      pkinit_anchors = FILE:/var/lib/ipa-client/pki/kdc-ca-bundle.pem
+      pkinit_pool = FILE:/var/lib/ipa-client/pki/ca-bundle.pem
+   }
+
+[domain_realm]
+   .ipa.g04.ci0144.cr = IPA.G04.CI0144.CR
+   ipa.g04.ci0144.cr = IPA.G04.CI0144.CR
+   ipa01.car.ipa.g04.ci0144.cr = IPA.G04.CI0144.CR
+

@@ -1,0 +1,3 @@
+/etc/haproxy/certs/aula.pem aula.g04.ci0144.cr
+/etc/haproxy/certs/nube.pem nube.g04.ci0144.cr
+/etc/haproxy/certs/soporte.pem soporte.g04.ci0144.cr
