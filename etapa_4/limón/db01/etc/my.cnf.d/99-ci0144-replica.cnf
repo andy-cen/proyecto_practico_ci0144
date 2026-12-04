@@ -1,0 +1,37 @@
+# CI-0144 - Etapa 4
+# MariaDB replica - LIM
+
+[mariadb]
+
+# Red
+bind-address = 10.4.20.10
+port = 3306
+skip-name-resolve = ON
+
+# Replicacion GTID
+server-id = 2
+log-bin = mariadb-bin
+binlog-format = ROW
+gtid-strict-mode = ON
+log-slave-updates = ON
+relay-log = mariadb-relay-bin
+read-only = ON
+
+# Retencion de binary logs
+binlog-expire-logs-seconds = 259200
+max-binlog-size = 32M
+
+# Durabilidad
+sync-binlog = 1
+innodb-flush-log-at-trx-commit = 1
+default-storage-engine = InnoDB
+
+# Codificacion
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+
+# Recursos iniciales del laboratorio
+innodb-buffer-pool-size = 256M
+max-connections = 100
+
+transaction-isolation = READ-COMMITTED

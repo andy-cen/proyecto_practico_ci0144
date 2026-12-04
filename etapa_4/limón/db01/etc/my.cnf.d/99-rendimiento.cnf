@@ -1,0 +1,7 @@
+# CI-0144 - Grupo 04
+# Optimizacion de rendimiento
+
+[mysqld]
+max_connections = 60
+thread_cache_size = 32
+sort_buffer_size = 512K
